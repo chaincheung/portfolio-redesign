@@ -1,12 +1,26 @@
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { PortfolioNav } from "./PortfolioNav.jsx";
+import { CryptoAlertHero } from "./CryptoAlertHero.jsx";
+import { CryptoAlertHeroCanvas } from "./CryptoAlertHeroCanvas.jsx";
 import "./portfolio.css";
 
+/** Random 50/50 between heroes 1 and 2 each page load. */
+function pickCryptoHeroAb() {
+  return Math.random() < 0.5 ? "1" : "2";
+}
+
 export const ProjectDetail = () => {
-  const { projectSlug } = useParams();
+  const { projectSlug, heroMode } = useParams();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [sliderIndices, setSliderIndices] = useState({});
+  const [abHero] = useState(pickCryptoHeroAb);
+  // Explicit /hero/1|2|3 or ?hero= overrides A/B (for testing). Path preferred — chat links strip ?query.
+  const forcedHero = heroMode || searchParams.get("hero");
+  const cryptoHeroMode = forcedHero || abHero;
+  const showCanvasHero = cryptoHeroMode === "2" || cryptoHeroMode === "canvas";
+  const showIsoHero = cryptoHeroMode === "3" || cryptoHeroMode === "iso";
 
   const projects = {
     "yellowheart-app": {
@@ -914,6 +928,420 @@ export const ProjectDetail = () => {
           ]
         }
       ]
+    },
+    "crypto-alert-system": {
+      title: "Sprout",
+      productLine: "Real-Time Crypto Alert System",
+      subtitle: "Guiding traders through the chaotic world of memecoins",
+      category: "Product Design",
+      color: "#52B788",
+      heroImage: "/images/hero/crypto-alert-hero.png",
+      description: "A Telegram-based multi-chain decision-support system that helps traders notice and interpret Discovery, Migration, Pump, Dump, Bounce, and Reclaim moments without staring at charts all day. This retrospective UX case study reconstructs the product’s evolution from Claude product chats, Cursor incident screenshots, production alert logs, accuracy reporting, and paper-trading outcomes. It is evidence-led—not a completed multi-user research study.",
+      opportunity: [
+        "Memecoin markets move faster than continuous human monitoring can sustain",
+        "Missed migrations destroy the product’s reason to exist",
+        "Noisy, late, stale, or contradictory alerts destroy trust faster than silence",
+        "Traders think in lifecycle sequences and market cap—not internal thresholds"
+      ],
+      objective: [
+        "Make lifecycle moments glanceable and actionable inside Telegram",
+        "Align card language with how traders read charts",
+        "Make settings behave as promises and failures auditable",
+        "Measure whether alerts create value before claiming readiness to monetize"
+      ],
+      finalProduct: "A four-chain alert and review system with consolidated lifecycle vocabulary, risk scans, watchlist/wallet controls, catchup and win-rate reporting, accuracy instrumentation, and a paper-trading loop. Live soak evidence showed the mental model was clearer than operational fidelity—so the next phase prioritizes reliability and honest outcomes over feature expansion.",
+      strategy: [
+        "Treat delivery latency, queue capacity, and state persistence as UX",
+        "Design cards around market-cap language and one-tap chart access",
+        "Keep risk enrichment informational so verification never implies “safe to buy”",
+        "Convert every high-severity miss into a regression fixture and product lesson"
+      ],
+      kpis: [
+        "Lifecycle sequence fidelity toward an 80% target",
+        "Event-to-delivery latency under hot-market load",
+        "Entry-alert outcome quality at +15m and +1h",
+        "Duplicate, stale-quote, and silent-failure rates",
+        "Comprehension of Bounce vs Reclaim and settings promises"
+      ],
+      sections: [
+        {
+          type: "text",
+          title: "Research Approach",
+          intro: "This case study is retrospective and triangulated across discovery interviews, product chats, live incident evidence, and outcome metrics.",
+          content: [
+            "Interviewed 4 traders about monitoring pain points and what they wished a bot could do to help discover optimal buying opportunities—without living in charts all day",
+            "Those interviews shaped early problem framing (missed migrations, noisy signals, unclear next actions) and the Discovery → alert → chart handoff",
+            "Additional qualitative themes from 12 sanitized Claude development chats (genesis → multi-chain) plus incident-driven Cursor sessions",
+            "Visual evidence from Telegram alert cards and GMGN chart screenshots pasted during live investigations",
+            "Quantitative evidence from delivered events, suppression decisions, a July 17 accuracy snapshot, and simulated paper trades",
+            "Ongoing feedback from one primary expert operator and early approved users; moderated multi-user usability testing remains next-phase"
+          ],
+          backgroundColor: "dark"
+        },
+        {
+          type: "stakeholder-grid",
+          title: "Personas",
+          tone: "ink",
+          items: [
+            {
+              title: "Alex — Trencher",
+              content: "Monitors many tokens across chains, tunes thresholds, and investigates every miss with screenshots and logs. Needs speed, auditability, and settings that never silently override chosen values. Pain: filter claims that still fire, missed migrations, and empty/stale cards after successful actions.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Sam — Active Trader",
+              content: "Wants actionable alerts without managing infrastructure. Understands basic chart and risk concepts, and expects every card to open a chart and offer clear next actions. Pain: contradictory Pump/Dump/Bounce sequences, late reclaim cards, and unclear win-rate language.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Jordan — Normie",
+              content: "Wants fewer decisions and safer defaults. More likely to interpret risk badges as guarantees and to abandon the product after confusing automation. Needs presets, plain-language explanations, and explicit uncertainty. Pain: dense numeric settings, mayhem/filter noise, and ambiguous silence.",
+              bgColor: "white",
+              textColor: "black"
+            }
+          ]
+        },
+        {
+          type: "info-block",
+          title: "Persona note",
+          content: "Personas are provisional behavioral segments grounded in the 4 discovery interviews, live journeys, and chat evidence. They are design tools for prioritization—not statistically validated demographic personas from a large-scale study."
+        },
+        {
+          type: "stakeholder-grid",
+          title: "User Feedback That Drove Decisions",
+          tone: "ink",
+          items: [
+            {
+              title: "Catch migrations or lose the job",
+              content: "Reported: “What’s the point of the alerts if we’re not catching migrations.” Migration misses became a top trust failure and multi-chain expansion priority.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Speak chart language",
+              content: "Reported: “Reversal” felt like implementation jargon. Renamed to Bounce. Market cap—not price—became the primary language on cards.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Positions must match wallet truth",
+              content: "Reported: “That’s poor UX… any token bought should automatically be created as a position.” Post-buy empty cards and delayed refresh collapsed trust.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Action parity everywhere",
+              content: "Scan, migration, and positions cards needed the same buy/sell/scan controls. Missing buttons on one surface made the bot feel unfinished.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Fewer, more accurate signals",
+              content: "Mayhem tokens still pinging after supposed filters destroyed confidence faster than silence. Strong Buys on downtrends forced threshold and baseline redesign.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Settings are contracts",
+              content: "An explicit user threshold was silently raised, suppressing a live migration. Restored and documented as an Alert Contract: no silent overrides.",
+              bgColor: "light",
+              textColor: "black"
+            }
+          ]
+        },
+        {
+          type: "text-image",
+          title: "Solution Surface: Discovery → Watchlist Handoff",
+          content: "Early product value was noticing market-ready tokens without babysitting launchpads. Discovery/New cards auto-add high-activity tokens and expose market-cap, volume, and a one-tap GMGN link—turning a feed ping into a watchable opportunity for Active Trader and Trencher personas.",
+          image: "/images/projects/crypto-alert-system/discovery-autoadd.png",
+          imagePosition: "full"
+        },
+        {
+          type: "features",
+          title: "Product Evolution",
+          content: "The experience shifted through five user-job phases rather than feature accumulation alone.",
+          features: [
+            "Notifier → screener: quality context and organic Discovery",
+            "Single-chain → multi-chain: explicit chain identity and provenance",
+            "More alerts → clearer lifecycle: Pump, Dump, Bounce, Reclaim",
+            "Opaque behavior → auditable behavior: logs, replay, accuracy",
+            "Signal confidence → value validation: paper trading against alerts"
+          ]
+        },
+        {
+          type: "mvp-dark",
+          title: "Lifecycle Mental Model",
+          tone: "ink",
+          features: [
+            "Discovery / Migration — why this token matters now",
+            "Pump (seed / continuation / strong / reclaim) — upside moments",
+            "Dump from high — fresh breakdown from session high",
+            "Bounce — confirmed leave from a structural floor",
+            "Review — catchup, win rate, accuracy, paper PnL"
+          ],
+          objectives: ["Comprehension", "Continuity", "Calibrated trust"]
+        },
+        {
+          type: "text",
+          title: "UI Considerations",
+          intro: "Sprout lives inside Telegram—not a custom dashboard. Design meant guiding a trader through memecoin chaos with whatever Telegram allows: Markdown, emoji, links, and inline keyboards.",
+          content: [
+            "Every card has to work in dark mode, on a phone, at a glance during a live move",
+            "No freeform UI kit—hierarchy, color, and icons do the heavy lifting inside chat constraints",
+            "Visual choices serve recognition under pressure: what happened, why it matters, what to do next"
+          ],
+          backgroundColor: "dark"
+        },
+        {
+          type: "stakeholder-grid",
+          title: "Telegram Surface Rules",
+          tone: "ink",
+          items: [
+            {
+              title: "Icons reinforce words—never replace them",
+              content: "Pump, Dump, Migration, and Bounce each get a consistent emoji cue plus the full label. Glyphs help scanning; words keep meaning when clients strip emoji or color fails.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Semantic color, not decoration",
+              content: "Green = constructive / continuation. Red = breakdown / risk pressure. Neutral = facts (mcap, volume, thresholds). Risk badges stay informational—never a “safe to buy” green. Link blue is reserved for chart and explorer actions.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Chain identity in text + badge",
+              content: "Solana, Base, BSC, and Robinhood Chain are named in plain text and tagged with a badge. Color alone was unsafe once multi-chain catchup mixed assets.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Fixed card reading order",
+              content: "Same stack every time: event → why it fired → current state → provenance → actions. Traders skim dozens of cards an hour—stable hierarchy beats clever one-offs.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Inline actions over command recall",
+              content: "Buy, sell, scan, chart, add/remove, and pause sit beside the evidence. Telegram can’t make a raw CA tappable—so CTAs are buttons, not buried /commands. Destructive actions stay separate.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Density within Telegram limits",
+              content: "Short mobile cards: plain-language numbers, clear time windows, meaningful link labels. Expert shorthand (mcap, liq, vol5m) stays scannable without a help panel mid-alert.",
+              bgColor: "light",
+              textColor: "black"
+            }
+          ]
+        },
+        {
+          type: "text",
+          title: "Command & Settings Evolution",
+          intro: "Early Sprout grew like most bots: every feature earned its own slash command or settings page. Fast for trenchers—until the menu mapped implementation history instead of trader jobs.",
+          content: [
+            "Later we curated the BotFather menu and regrouped commands around tasks",
+            "Aliases stayed so existing muscle memory didn’t break overnight",
+            "Goal: fewer doors in, clearer jobs out—without slowing power users"
+          ],
+          backgroundColor: "dark"
+        },
+        {
+          type: "stakeholder-grid",
+          title: "From Feature Sprawl to Job Groups",
+          tone: "ink",
+          items: [
+            {
+              title: "Where we started",
+              content: "A flat forest of /setpct, /setpumpvol, /setdrop, /setbounce, /setmcap… plus separate alert, discovery, autobuy, and autosell settings. New capability usually meant a new command.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "What that cost users",
+              content: "Discoverability hung on /start and menu quality. Similar knobs were hard to tell apart. Thresholds interacted in ways experts could name but not always predict. Legacy aliases left conceptual residue.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "How we consolidated",
+              content: "Curated the visible menu, scoped admin aside, unified scan/add/watchlist, and folded /set* sprawl into grouped /settings lanes—alert, discovery, automation—fewer entry points, same power.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Grouped by user job",
+              content: "Orient → Inspect & watchlist → Catchup & performance → Alert config → Trading & positions → Wallet/deployer intel. Reports follow the same map so retrieval matches how traders think.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "What we kept on purpose",
+              content: "Legacy aliases stay for trenchers who already type the old names. Consolidation is progressive disclosure—not slower experts. Inline card buttons still cover the highest-frequency moves.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Still next",
+              content: "Push further toward strategy presets (Sniper / Swing / Conservative) once soak data defines defensible defaults. Until then, advanced knobs stay behind the grouped surfaces—not first-class menu noise.",
+              bgColor: "light",
+              textColor: "black"
+            }
+          ]
+        },
+        {
+          type: "ab-testing-grid",
+          title: "Pain Point: Missing Bounce Between Dump and Reclaim",
+          tests: [
+            {
+              image: "/images/projects/crypto-alert-system/sagawa-dump.png",
+              caption: "1:20 PM — Dump from High near $23k. Session high reset for reclaim."
+            },
+            {
+              image: "/images/projects/crypto-alert-system/sagawa-reclaim.png",
+              caption: "1:41 PM — Pump reclaim near $93.5k. Expected Bounce between them never arrived."
+            }
+          ]
+        },
+        {
+          type: "text",
+          title: "What the Gap Taught Us",
+          content: "Logs showed a qualifying rebound by 1:22 PM. The UX failure was operational: a stale pre-dump pump claim blocked the reclaim path, a 15-minute base model rejected a fast V recovery, and Pump evaluation ran before Bounce. For Sam, the sequence felt broken. For Alex, it became a regression fixture. Design lesson: different reversal shapes need different confirmation semantics.",
+          backgroundColor: "dark"
+        },
+        {
+          type: "ab-testing-grid",
+          title: "Pain Point: Incomplete Lifecycle Coverage",
+          tests: [
+            {
+              image: "/images/projects/crypto-alert-system/soldiers-seed.png",
+              caption: "2:00 AM — SOLdiers Pump seed card with baseline and volume context."
+            },
+            {
+              image: "/images/projects/crypto-alert-system/soldiers-dump.png",
+              caption: "4:20 PM — Later Dump from High. Accuracy scoring found no Bounce in the sequence."
+            }
+          ]
+        },
+        {
+          type: "text-image",
+          title: "Chart Context for the Same Token",
+          content: "Telegram cards alone cannot prove sequence fidelity. Pairing alert evidence with chart context made missing transitions visible during incident review and became a standard investigation pattern for the Trencher persona.",
+          image: "/images/projects/crypto-alert-system/soldiers-chart.png",
+          imagePosition: "full"
+        },
+        {
+          type: "ab-testing-grid",
+          title: "Pain Point: Stale “Current” Market Cap",
+          tests: [
+            {
+              image: "/images/projects/crypto-alert-system/tjr-stale-seed.png",
+              caption: "2:49 PM — Seed card presents $62,092 as current mcap."
+            },
+            {
+              image: "/images/projects/crypto-alert-system/tjr-chart-collapse.png",
+              caption: "Live 1s chart: run toward ~$92.45K then collapse toward ~$7.46K. Freshness is part of the interface."
+            }
+          ]
+        },
+        {
+          type: "info-block",
+          title: "Reliability is UX",
+          content: [
+            "A detection that never reaches Telegram did not happen for the user",
+            "Queue delay can turn an actionable alert into a late anecdote",
+            "Mathematically consistent card copy can still mislead when the quote is stale",
+            "Silent failure looks identical to “no qualifying market event”",
+            "Watchlist capacity, state persistence, and data freshness belong in the design critique"
+          ]
+        },
+        {
+          type: "text-image",
+          title: "Pain Point: Multi-Chain Risk Ambiguity",
+          content: "Expanding beyond Solana exposed incomplete enrichment. Robinhood scans could show revoked mint/freeze flags while holders, top-10 concentration, and honeypot status remained N/A or Unknown. For Jordan, missing fields can look like safety. Solution direction: show provenance, chain identity, and explicit uncertainty—never imply a security guarantee.",
+          image: "/images/projects/crypto-alert-system/robinhood-scan-gaps.png",
+          imagePosition: "full"
+        },
+        {
+          type: "ab-testing-grid",
+          title: "Solution Pattern: Alert + Later Chart Outcome",
+          tests: [
+            {
+              image: "/images/projects/crypto-alert-system/toly-seed.png",
+              caption: "11:50 PM — TOLY Pump seed with baseline, current mcap, and chart link."
+            },
+            {
+              image: "/images/projects/crypto-alert-system/toly-chart.png",
+              caption: "Later chart context near ~$236K. One favorable example cannot prove quality—so +15m/+1h follow-ups were added."
+            }
+          ]
+        },
+        {
+          type: "mvp-dark",
+          title: "Design Decisions From Feedback",
+          tone: "ink",
+          features: [
+            "Renamed Reversal → Bounce to match chart language",
+            "Consolidated Strong Entry / Dip Reclaim into Pump tags",
+            "Documented an Alert Contract: settings are promises",
+            "Framed Rugcheck/risk scans as informational, not safety guarantees",
+            "Added catchup, win-rate, accuracy, and paper-PnL review surfaces",
+            "Converted named misses into replay fixtures before new detection features"
+          ],
+          objectives: ["Language", "Continuity", "Evidence"]
+        },
+        {
+          type: "text-image",
+          title: "Validation: Paper Trading Exposed Value Gaps",
+          content: "Alert salience is not the same as investment value. A paper-trading soak recorded 148 closed trades, a 14.2% win rate, and −$2,237 simulated PnL. Seed and first-dip strategies caused most damage, pushing the product toward continuation confirmation, tighter gates, and a pause on weak seed entries.",
+          image: "/images/projects/crypto-alert-system/paper-trades-pnl.png",
+          imagePosition: "full"
+        },
+        {
+          type: "text",
+          title: "Honest Accuracy Snapshot",
+          content: "July 17, 2026 · 72-hour window · 1,315 events. Lifecycle cases scored: 74 → 4 hits, 3 late, 67 misses → 7.4% fidelity vs an 80% target. Entry alerts: 45.2% up at +15m (avg −2.1%) and 39.6% up at +1h (avg −8.8%). These are early-soak snapshots, not permanent performance claims and not realized user PnL.",
+          backgroundColor: "dark"
+        },
+        {
+          type: "stakeholder-grid",
+          title: "What Worked / What Did Not",
+          tone: "ink",
+          items: [
+            { title: "Fast expert workflow", content: "Telegram cards connect evidence, chart link, and next actions in one place.", bgColor: "white", textColor: "black" },
+            { title: "Clearer language", content: "Bounce, Pump tags, and plain-English win-rate copy reduced jargon load.", bgColor: "light", textColor: "black" },
+            { title: "Observable failures", content: "Decision logs, replay fixtures, and accuracy reporting made silence inspectable.", bgColor: "white", textColor: "black" },
+            { title: "Lifecycle fidelity gap", content: "Conceptual Dump → Bounce → Reclaim was clear; delivery often was not.", bgColor: "light", textColor: "black" },
+            { title: "Entry quality risk", content: "Alerts could attract attention without positive short-term outcome.", bgColor: "white", textColor: "black" },
+            { title: "Complexity debt", content: "Dense commands/settings and two-bot context create high recall burden.", bgColor: "light", textColor: "black" }
+          ]
+        },
+        {
+          type: "user-testing-aig",
+          title: "Evidence Integrity",
+          tool: "4 trader interviews + Claude chats + Cursor screenshots + ops logs/reports",
+          participants: "4 discovery interviewees · 1 primary expert operator · approved Telegram users",
+          findings: [
+            "Discovery interviews focused on monitoring pain points and desired bot help for optimal buying opportunities",
+            "Moderated multi-user usability testing of the live bot is planned, not completed",
+            "Screenshots illustrate live experience; some retain public token names for incident clarity",
+            "Metrics are dated snapshots and should not be read as guaranteed performance",
+            "Paper trading is simulated and used to pressure-test alert value"
+          ]
+        },
+        {
+          type: "conclusion",
+          title: "Reflection & Next Phase",
+          points: [
+            "The design challenge was not sending more alerts—it was earning trust when silence, delay, or a wrong label can change a financial decision.",
+            "Personas clarified conflicting needs: Alex wants auditability, Sam wants actionable continuity, Jordan needs safer defaults and explicit uncertainty.",
+            "Next: complete 3–5 heavy-session stability soaks measuring latency, duplicates, stale data, and lifecycle fidelity.",
+            "Then validate comprehension with moderated sessions before packaging strategy presets, and prove honest per-user PnL before monetization."
+          ]
+        }
+      ]
     }
   };
 
@@ -1005,10 +1433,22 @@ export const ProjectDetail = () => {
         );
       case "text":
         return (
-          <div key={index} className={`project-section text-only ${section.backgroundColor === "dark" ? "dark-bg" : ""}`}>
+          <div
+            key={index}
+            className={`project-section text-only${section.backgroundColor === "dark" ? " dark-bg text-only--ink" : ""}`}
+          >
             <div className="section-content">
               <h2 className="section-title">{section.title}</h2>
-              <p className="section-text">{section.content}</p>
+              {section.intro && <p className="section-text section-intro">{section.intro}</p>}
+              {Array.isArray(section.content) ? (
+                <ul className="section-text section-text-list">
+                  {section.content.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                section.content && <p className="section-text">{section.content}</p>
+              )}
             </div>
           </div>
         );
@@ -1213,7 +1653,10 @@ export const ProjectDetail = () => {
         );
       case "stakeholder-grid":
         return (
-          <div key={index} className="project-section stakeholder-grid-section">
+          <div
+            key={index}
+            className={`project-section stakeholder-grid-section${section.tone === "ink" ? " stakeholder-grid-section--ink" : ""}`}
+          >
             <div className="section-content">
               <h2 className="section-title">{section.title}</h2>
               <div className="stakeholder-grid">
@@ -1325,21 +1768,29 @@ export const ProjectDetail = () => {
         );
       case "mvp-dark":
         return (
-          <div key={index} className="project-section mvp-dark-section">
+          <div
+            key={index}
+            className={`project-section mvp-dark-section${section.tone === "ink" ? " mvp-dark-section--ink" : ""}`}
+          >
             <div className="section-content">
               <h2 className="section-title mvp-title">{section.title}</h2>
               {section.features && (
                 <ul className="mvp-list">
                   {section.features.map((feature, idx) => (
-                    <li key={idx} className="mvp-item">{feature}</li>
+                    <li key={idx} className="mvp-item">
+                      <span className="mvp-item-index" aria-hidden="true">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="mvp-item-copy">{feature}</span>
+                    </li>
                   ))}
                 </ul>
               )}
               <h2 className="section-title mvp-title">Objectives</h2>
               {section.objectives && (
-                <ul className="mvp-list">
+                <ul className="mvp-objectives">
                   {section.objectives.map((objective, idx) => (
-                    <li key={idx} className="mvp-item">{objective}</li>
+                    <li key={idx} className="mvp-objective-chip">{objective}</li>
                   ))}
                 </ul>
               )}
@@ -1543,25 +1994,47 @@ export const ProjectDetail = () => {
               {project.category}
             </span>
             <h1 className="project-title">{project.title}</h1>
+            {project.productLine && (
+              <p className="project-product-line" style={{ color: project.color }}>
+                {project.productLine}
+              </p>
+            )}
             <p className="project-subtitle">{project.subtitle}</p>
           </div>
 
-          {project.heroImage && (
-            <div className="project-hero-image-wrapper">
-              <img 
-                src={project.heroImage} 
-                alt={project.title}
-                className={`project-hero-image-img ${projectSlug === "relsci-radar" ? "radar-hero" : ""}`}
-                loading="eager"
-                onError={(e) => {
-                  console.error('Hero image failed to load:', project.heroImage);
-                  e.target.style.display = 'none';
-                }}
-                onLoad={() => {
-                  console.log('Hero image loaded successfully:', project.heroImage);
-                }}
-              />
+          {projectSlug === "crypto-alert-system" ? (
+            <div className="project-hero-image-wrapper crypto-alert-hero-wrap">
+              {showIsoHero ? (
+                <img
+                  src="/images/hero/crypto-alert-hero-iso.png"
+                  alt="Floating isometric composite of crypto alert cards over a trading chart"
+                  className="project-hero-image-img crypto-alert-hero-iso"
+                  loading="eager"
+                />
+              ) : showCanvasHero ? (
+                <CryptoAlertHeroCanvas />
+              ) : (
+                <CryptoAlertHero />
+              )}
             </div>
+          ) : (
+            project.heroImage && (
+              <div className="project-hero-image-wrapper">
+                <img
+                  src={project.heroImage}
+                  alt={project.title}
+                  className={`project-hero-image-img ${projectSlug === "relsci-radar" ? "radar-hero" : ""}`}
+                  loading="eager"
+                  onError={(e) => {
+                    console.error("Hero image failed to load:", project.heroImage);
+                    e.target.style.display = "none";
+                  }}
+                  onLoad={() => {
+                    console.log("Hero image loaded successfully:", project.heroImage);
+                  }}
+                />
+              </div>
+            )
           )}
 
           <div className="project-intro">
@@ -1620,7 +2093,7 @@ export const ProjectDetail = () => {
                 <h3>Establish Key Performance Indicators</h3>
                 <ul>
                   {project.kpis.map((item, idx) => (
-                    <li key={idx}><strong>{item}</strong></li>
+                    <li key={idx}>{item}</li>
                   ))}
                 </ul>
               </div>

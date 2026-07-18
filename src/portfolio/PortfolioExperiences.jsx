@@ -1,11 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { CryptoAlertHero } from "./CryptoAlertHero.jsx";
 
 export const PortfolioExperiences = () => {
   const [visibleCards, setVisibleCards] = useState([]);
   const sectionRef = useRef(null);
 
   const experiences = [
+    {
+      title: "Sprout",
+      subtitle: "Real-Time Crypto Alert System",
+      category: "Product Design",
+      color: "#52B788",
+      link: "/project/crypto-alert-system",
+      image: "/images/scraped/crypto-alert-system.png",
+      animatedPreview: true,
+    },
     {
       title: "Yellowheart App",
       subtitle: "The world's first blockchain ticketing wallet",
@@ -91,21 +101,31 @@ export const PortfolioExperiences = () => {
               className={`experience-container ${visibleCards.includes(index) ? "visible" : ""}`}
               data-index={index}
             >
-              <Link 
-                to={experience.link} 
-                className="experience-image-link"
+              <Link
+                to={experience.link}
+                className={`experience-image-link${experience.animatedPreview ? " experience-sprout-preview-link" : ""}`}
                 onClick={() => {
-                  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
                 }}
               >
-                <img src={experience.image} alt={experience.title} className="experience-image" />
+                {experience.animatedPreview ? (
+                  <div className="experience-sprout-preview" aria-hidden="true">
+                    {visibleCards.includes(index) && <CryptoAlertHero />}
+                  </div>
+                ) : (
+                  <img
+                    src={experience.image}
+                    alt={experience.title}
+                    className="experience-image"
+                  />
+                )}
               </Link>
               <div className="experience-info-block">
-                <Link 
-                  to={experience.link} 
+                <Link
+                  to={experience.link}
                   className="experience-title-link"
                   onClick={() => {
-                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
                   }}
                 >
                   {experience.title}
@@ -119,7 +139,3 @@ export const PortfolioExperiences = () => {
     </section>
   );
 };
-
-
-
-

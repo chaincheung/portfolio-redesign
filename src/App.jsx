@@ -10,6 +10,7 @@ function App() {
       <Routes>
         <Route path="/" element={<PageWrapper><PortfolioPage /></PageWrapper>} />
         <Route path="/project/:projectSlug" element={<PageWrapper><ProjectDetail /></PageWrapper>} />
+        <Route path="/project/:projectSlug/hero/:heroMode" element={<PageWrapper><ProjectDetail /></PageWrapper>} />
       </Routes>
     </Router>
   );

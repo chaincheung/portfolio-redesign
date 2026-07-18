@@ -38,6 +38,7 @@ export const PortfolioNav = () => {
   }, [location]);
 
   const projects = [
+    { name: "Sprout", path: "/project/crypto-alert-system" },
     { name: "Yellowheart App", path: "/project/yellowheart-app" },
     { name: "RelationshipScience", path: "/project/relationshipscience-com" },
     { name: "RelSci Radar", path: "/project/relsci-radar" },
