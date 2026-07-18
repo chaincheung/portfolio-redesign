@@ -1285,12 +1285,56 @@ export const ProjectDetail = () => {
           features: [
             "Renamed Reversal → Bounce to match chart language",
             "Consolidated Strong Entry / Dip Reclaim into Pump tags",
-            "Documented an Alert Contract: settings are promises",
-            "Framed Rugcheck/risk scans as informational, not safety guarantees",
-            "Added catchup, win-rate, accuracy, and paper-PnL review surfaces",
-            "Converted named misses into replay fixtures before new detection features"
+            "Catchup — summary report that helps traders see what they missed while away",
+            "Win rate — shows whether alerts are landing often enough to make the product worth using",
+            "Accuracy — show when the bot got the sequence right or wrong",
+            "Paper PnL — check if following alerts would have made money",
+            "Turned real misses into test cases before adding new alert types"
           ],
           objectives: ["Language", "Continuity", "Evidence"]
+        },
+        {
+          type: "text",
+          title: "Review Surfaces: Catchup & Win Rate",
+          intro: "Alert cards answer “what just happened.” Review surfaces answer “what did I miss?” and “are these alerts actually helping me?”—the jobs that sit after the live feed.",
+          content: [
+            "Catchup reconstructs recent lifecycle activity when a trader steps away, switches chains, or wakes up to a noisy session",
+            "Win-rate reporting shows whether entry-style alerts tended to resolve favorably inside defined follow-up windows",
+            "Both had to speak trader language—time windows, mcap context, plain outcomes—not internal scoring jargon",
+            "Together they complete the mental model’s Review beat before paper PnL and accuracy deep-dives"
+          ],
+          backgroundColor: "dark"
+        },
+        {
+          type: "stakeholder-grid",
+          title: "Designing the Review Job",
+          tone: "ink",
+          items: [
+            {
+              title: "Catchup — reconstruct the session",
+              content: "Traders cannot live in Telegram all day. Catchup surfaces recent Discovery, Migration, Pump, Dump, Bounce, and Reclaim activity so Alex can audit misses and Sam can resume without scrolling a raw chat history. Multi-chain made chain identity mandatory—otherwise a mixed catchup list reads as one market.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Win rate — define the question",
+              content: "Sam’s pain was unclear win-rate language: a percentage without a window is marketing, not decision support. The surface states what counted as an entry alert, which horizon it was scored against (+15m / +1h), and that the number is an early-soak snapshot—not realized user PnL.",
+              bgColor: "light",
+              textColor: "black"
+            },
+            {
+              title: "Copy is the interface",
+              content: "Inside Telegram, review UX is mostly wording and hierarchy. Labels name the job (“catchup,” “win rate”), numbers carry units and time bounds, and green/red stay semantic. Jargon-free outcomes reduced the recall burden that dense command sprawl had already created.",
+              bgColor: "white",
+              textColor: "black"
+            },
+            {
+              title: "Separate from paper PnL",
+              content: "Win rate answers “did alerts resolve up?” Paper trading answers “would following them have made money?” Keeping those surfaces distinct stopped a green win-rate from being read as a profitability claim—and set up the next validation beat.",
+              bgColor: "light",
+              textColor: "black"
+            }
+          ]
         },
         {
           type: "text-image",
