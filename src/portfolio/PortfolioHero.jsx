@@ -36,7 +36,7 @@ export const PortfolioHero = () => {
             <button className="btn-primary" onClick={scrollToWork}>
               View My Work
             </button>
-            <a href="/John_Cheung_Resume.pdf" className="btn-secondary" target="_blank" rel="noopener noreferrer">
+            <a href="/John_Cheung_Resume.pdf?v=20260721" className="btn-secondary" target="_blank" rel="noopener noreferrer">
               View Resume
             </a>
           </div>

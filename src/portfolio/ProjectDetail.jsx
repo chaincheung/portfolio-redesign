@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { PortfolioNav } from "./PortfolioNav.jsx";
 import { CryptoAlertHero } from "./CryptoAlertHero.jsx";
 import { CryptoAlertHeroCanvas } from "./CryptoAlertHeroCanvas.jsx";
+import { SproutUserFlowMap } from "./SproutUserFlowMap.jsx";
 import "./portfolio.css";
 
 /** Random 50/50 between heroes 1 and 2 each page load. */
@@ -932,42 +933,42 @@ export const ProjectDetail = () => {
     "crypto-alert-system": {
       title: "Sprout",
       productLine: "Real-Time Crypto Alert System",
-      subtitle: "Guiding traders through the chaotic world of memecoins",
+      subtitle: "Training a fully autonomous AI trading agent from real-world crypto traders",
       category: "Product Design",
       color: "#52B788",
       heroImage: "/images/hero/crypto-alert-hero.png",
-      description: "A Telegram-based multi-chain decision-support system that helps traders notice and interpret Discovery, Migration, Pump, Dump, Bounce, and Reclaim moments without staring at charts all day. This retrospective UX case study reconstructs the product’s evolution from Claude product chats, Cursor incident screenshots, production alert logs, accuracy reporting, and paper-trading outcomes. It is evidence-led—not a completed multi-user research study.",
+      description: "Sprout’s north star is twofold: train a fully autonomous AI trading agent from real-world trader behavior, and ship the Telegram alert bot itself as a paid product. Phase one must earn trust with real crypto traders first—because only a system traders actually use can produce the judgment, sequences, and outcomes needed for agent training, and only a trusted bot can sustain a paid rollout. This case study covers building that Phase-one bot: multi-chain Discovery, Migration, Pump, Dump, Bounce, and Reclaim alerts, reconstructed from trader interviews, product chats, live incident screenshots, accuracy reporting, and paper-trading outcomes.",
       opportunity: [
-        "Memecoin markets move faster than continuous human monitoring can sustain",
-        "Missed migrations destroy the product’s reason to exist",
-        "Noisy, late, stale, or contradictory alerts destroy trust faster than silence",
-        "Traders think in lifecycle sequences and market cap—not internal thresholds"
+        "An autonomous trading agent is only as good as the real-world trader behavior it learns from",
+        "A paid bot only works if traders trust alerts enough to keep paying for them",
+        "Traders will not generate usable signal—or subscription value—if alerts are late, noisy, contradictory, or untrustworthy",
+        "Memecoin markets move faster than continuous human monitoring can sustain"
       ],
       objective: [
+        "Make the Phase-one bot useful enough that real traders stay engaged",
         "Make lifecycle moments glanceable and actionable inside Telegram",
-        "Align card language with how traders read charts",
-        "Make settings behave as promises and failures auditable",
-        "Measure whether alerts create value before claiming readiness to monetize"
+        "Capture clean, auditable trader decisions and outcomes as future training fuel",
+        "Prove alert value honestly before paid rollout and before treating the bot as agent-training infrastructure"
       ],
-      finalProduct: "A four-chain alert and review system with consolidated lifecycle vocabulary, risk scans, watchlist/wallet controls, catchup and win-rate reporting, accuracy instrumentation, and a paper-trading loop. Live soak evidence showed the mental model was clearer than operational fidelity—so the next phase prioritizes reliability and honest outcomes over feature expansion.",
+      finalProduct: "Phase one: a four-chain Telegram alert and review system—lifecycle vocabulary, risk scans, watchlist/wallet controls, catchup and win-rate reporting, accuracy instrumentation, and a paper-trading loop. The bot is both a future paid product and the living system traders use while we harden reliability and collect the behavioral evidence required to train a fully autonomous AI trading agent.",
       strategy: [
-        "Treat delivery latency, queue capacity, and state persistence as UX",
-        "Design cards around market-cap language and one-tap chart access",
-        "Keep risk enrichment informational so verification never implies “safe to buy”",
-        "Convert every high-severity miss into a regression fixture and product lesson"
+        "Ship a trader-useful bot before optimizing for autonomy or monetization",
+        "Treat delivery latency, queue capacity, and state persistence as UX—and as training-data quality",
+        "Design cards around market-cap language and one-tap chart access so decisions are explicit",
+        "Convert every high-severity miss into a regression fixture, a cleaner training signal, and a reason someone would or would not pay"
       ],
       kpis: [
+        "Trader engagement and trust in alert usefulness",
         "Lifecycle sequence fidelity toward an 80% target",
         "Event-to-delivery latency under hot-market load",
         "Entry-alert outcome quality at +15m and +1h",
-        "Duplicate, stale-quote, and silent-failure rates",
-        "Comprehension of Bounce vs Reclaim and settings promises"
+        "Duplicate, stale-quote, and silent-failure rates that would poison agent training—or kill a paid product"
       ],
       sections: [
         {
           type: "text",
           title: "Research Approach",
-          intro: "This case study is retrospective and triangulated across discovery interviews, product chats, live incident evidence, and outcome metrics.",
+          intro: "This case study is Phase one of a longer arc: make a bot real traders trust—fit to sell as a paid product and fit to train an autonomous AI trading agent. Evidence is retrospective and triangulated across discovery interviews, product chats, live incident evidence, and outcome metrics.",
           content: [
             "Interviewed 4 traders about monitoring pain points and what they wished a bot could do to help discover optimal buying opportunities—without living in charts all day",
             "Those interviews shaped early problem framing (missed migrations, noisy signals, unclear next actions) and the Discovery → alert → chart handoff",
@@ -984,7 +985,7 @@ export const ProjectDetail = () => {
           tone: "ink",
           items: [
             {
-              title: "Alex — Trencher",
+              title: "Alex — Trencher (Power User)",
               content: "Monitors many tokens across chains, tunes thresholds, and investigates every miss with screenshots and logs. Needs speed, auditability, and settings that never silently override chosen values. Pain: filter claims that still fire, missed migrations, and empty/stale cards after successful actions.",
               bgColor: "white",
               textColor: "black"
@@ -1061,7 +1062,7 @@ export const ProjectDetail = () => {
         {
           type: "features",
           title: "Product Evolution",
-          content: "The experience shifted through five user-job phases rather than feature accumulation alone.",
+          content: "Phase one shifted through five user-job stages so the bot could become trustworthy enough to sell—and trustworthy enough to later train an autonomous agent.",
           features: [
             "Notifier → screener: quality context and organic Discovery",
             "Single-chain → multi-chain: explicit chain identity and provenance",
@@ -1082,6 +1083,86 @@ export const ProjectDetail = () => {
             "Review — catchup, win rate, accuracy, paper PnL"
           ],
           objectives: ["Comprehension", "Continuity", "Calibrated trust"]
+        },
+        {
+          type: "user-flows",
+          title: "Basic User Flows",
+          intro: "Mapped in classic screen / action notation—rectangles are surfaces, diamonds are what the trader does.",
+          flows: [
+            {
+              name: "Catch a new opportunity",
+              persona: "Sam — Active Trader",
+              goal: "Notice a token worth watching without babysitting launchpads.",
+              nodes: [
+                { id: "c1", type: "screen", label: "Telegram chat" },
+                { id: "c2", type: "action", label: "Search “Migrated”" },
+                { id: "c3", type: "action", label: "Click most recent migration" },
+                { id: "c4", type: "screen", label: "Alert card" },
+                { id: "c5", type: "action", label: "Click chart link" },
+                { id: "c6", type: "screen", label: "GMGN chart" }
+              ],
+              branchFrom: "c6",
+              branches: [
+                [
+                  { id: "c7", type: "action", label: "Remove from Watchlist" },
+                  { id: "c8", type: "screen", label: "Watchlist updated" }
+                ],
+                [
+                  { id: "c9", type: "action", label: "Click Buy" },
+                  { id: "c10", type: "screen", label: "Position created" }
+                ]
+              ]
+            },
+            {
+              name: "Act on a live move",
+              persona: "Sam — Active Trader",
+              goal: "Respond to Pump, Dump, or Bounce while the move is still useful.",
+              nodes: [
+                { id: "a1", type: "screen", label: "Telegram chat" },
+                { id: "a2", type: "action", label: "Receives Pump / Dump / Bounce" },
+                { id: "a3", type: "screen", label: "Lifecycle alert card" },
+                { id: "a4", type: "action", label: "Reads what happened + why" },
+                { id: "a5", type: "action", label: "Taps chart" },
+                { id: "a6", type: "screen", label: "Chart view" }
+              ],
+              branchFrom: "a6",
+              branches: [
+                [
+                  { id: "a7", type: "action", label: "Taps Buy or Sell" },
+                  { id: "a8", type: "screen", label: "Position updated" }
+                ],
+                [
+                  { id: "a11", type: "action", label: "Dismisses alert" },
+                  { id: "a12", type: "screen", label: "Back to chat" }
+                ]
+              ]
+            },
+            {
+              name: "Review after stepping away",
+              persona: "Alex — Trencher (Power User)",
+              goal: "Catch up on what happened, then use that session data to inform final conversion.",
+              nodes: [
+                { id: "r1", type: "screen", label: "Telegram chat" }
+              ],
+              branchFrom: "r1",
+              branches: [
+                [
+                  { id: "r2", type: "action", label: "Type catchup command" },
+                  { id: "r3", type: "screen", label: "Catchup summary report" },
+                  { id: "r4", type: "action", label: "Click top gainer token name" },
+                  { id: "r5", type: "screen", label: "GMGN chart" },
+                  { id: "r6", type: "action", label: "Clicks Buy" }
+                ],
+                [
+                  { id: "r7", type: "action", label: "Type winrate command" },
+                  { id: "r8", type: "screen", label: "Win Rate report" },
+                  { id: "r9", type: "action", label: "Click top gainer token name" },
+                  { id: "r10", type: "screen", label: "GMGN chart" },
+                  { id: "r11", type: "action", label: "Clicks Buy" }
+                ]
+              ]
+            }
+          ]
         },
         {
           type: "text",
@@ -1379,10 +1460,10 @@ export const ProjectDetail = () => {
           type: "conclusion",
           title: "Reflection & Next Phase",
           points: [
-            "The design challenge was not sending more alerts—it was earning trust when silence, delay, or a wrong label can change a financial decision.",
+            "The bot is Phase one with two destinations: a paid product traders will pay for, and training infrastructure for a fully autonomous AI trading agent.",
+            "Both paths require the same foundation—earning trust when silence, delay, or a wrong label can change a financial decision and poison the signal that comes next.",
             "Personas clarified conflicting needs: Alex wants auditability, Sam wants actionable continuity, Jordan needs safer defaults and explicit uncertainty.",
-            "Next: complete 3–5 heavy-session stability soaks measuring latency, duplicates, stale data, and lifecycle fidelity.",
-            "Then validate comprehension with moderated sessions before packaging strategy presets, and prove honest per-user PnL before monetization."
+            "Next: harden reliability through heavy-session soaks, validate comprehension with moderated sessions, prove honest outcomes—then package for paid rollout while using the living bot to train autonomy."
           ]
         }
       ]
@@ -1807,6 +1888,36 @@ export const ProjectDetail = () => {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        );
+      case "user-flows":
+        return (
+          <div key={index} className="project-section user-flows-section">
+            <div className="section-content">
+              <h2 className="section-title">{section.title}</h2>
+              {section.intro && <p className="user-flows-intro">{section.intro}</p>}
+              <div className="user-flows-legend" aria-hidden="true">
+                <span className="user-flows-legend-item user-flows-legend-screen">Screen / state</span>
+                <span className="user-flows-legend-item user-flows-legend-action">User action</span>
+              </div>
+              <div className="user-flows-list">
+                {section.flows && section.flows.map((flow, flowIdx) => (
+                  <article key={flowIdx} className="user-flow-block">
+                    <header className="user-flow-header">
+                      <span className="user-flow-index" aria-hidden="true">
+                        {String(flowIdx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="user-flow-heading">
+                        <h3 className="user-flow-name">{flow.name}</h3>
+                        {flow.persona && <p className="user-flow-persona">{flow.persona}</p>}
+                        {flow.goal && <p className="user-flow-goal">{flow.goal}</p>}
+                      </div>
+                    </header>
+                    <SproutUserFlowMap flow={flow} mapId={`flow-${flowIdx}`} />
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         );

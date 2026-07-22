@@ -89,7 +89,7 @@ export const PortfolioContact = () => {
                 <span className="link-icon">✉</span>
                 <span>Contact Me</span>
               </a>
-              <a href="/John_Cheung_Resume.pdf" className="contact-link" target="_blank" rel="noopener noreferrer">
+              <a href="/John_Cheung_Resume.pdf?v=20260721" className="contact-link" target="_blank" rel="noopener noreferrer">
                 <span className="link-icon">📄</span>
                 <span>View Resume</span>
               </a>

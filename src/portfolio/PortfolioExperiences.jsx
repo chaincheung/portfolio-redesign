@@ -9,7 +9,7 @@ export const PortfolioExperiences = () => {
   const experiences = [
     {
       title: "Sprout",
-      subtitle: "Real-Time Crypto Alert System",
+      subtitle: "Phase one: paid alert bot + AI agent training",
       category: "Product Design",
       color: "#52B788",
       link: "/project/crypto-alert-system",

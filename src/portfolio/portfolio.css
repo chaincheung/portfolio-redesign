@@ -2644,6 +2644,115 @@ html {
   line-height: 1.5;
 }
 
+/* Sprout — RelSci-style user flow maps */
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-section {
+  margin: 6.5rem 0;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-intro {
+  color: #aaa;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 42rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #9aa39d;
+  font-size: 0.85rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-legend-screen::before {
+  content: "";
+  width: 1.5rem;
+  height: 0.85rem;
+  background: #fff;
+  border: 1px solid #fff;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-legend-action::before {
+  content: "";
+  width: 0.95rem;
+  height: 0.95rem;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-block {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-index {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #52B788;
+  line-height: 1.4;
+  padding-top: 0.2rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-persona {
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #52B788;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .user-flow-goal {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #9aa39d;
+  max-width: 36rem;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .sprout-flow-map {
+  width: 100%;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.portfolio-page[data-project="crypto-alert-system"] .sprout-flow-svg {
+  display: block;
+  min-width: 640px;
+}
+
 /* Sprout — alert card screenshots +25%
    Pair grids were 2-of-3 columns (~66.7% width); 83.3% = that span × 1.25 */
 .portfolio-page[data-project="crypto-alert-system"] .ab-testing-grid {
