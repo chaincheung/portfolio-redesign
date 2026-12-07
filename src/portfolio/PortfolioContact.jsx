@@ -13,90 +13,99 @@ export const PortfolioContact = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
-    // Clear feedback message when user types
     if (feedbackMessage) setFeedbackMessage("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Validate form
+
     if (!formData.name || !formData.email || !formData.message) {
       setFeedbackMessage("Please fill in all fields.");
       return;
     }
 
-    // Create mailto link with form data
-    const subject = encodeURIComponent(`Contact Form Submission from ${formData.name}`);
+    const subject = encodeURIComponent(
+      `Contact Form Submission from ${formData.name}`
+    );
     const body = encodeURIComponent(
       `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n\n` +
-      `Message:\n${formData.message}`
+        `Email: ${formData.email}\n\n` +
+        `Message:\n${formData.message}`
     );
     const mailtoLink = `mailto:john.cheung75@gmail.com?subject=${subject}&body=${body}`;
 
-    // Try multiple methods to open email client (more reliable)
     try {
-      // Method 1: Create and click a temporary anchor element (most reliable)
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = mailtoLink;
-      link.style.display = 'none';
+      link.style.display = "none";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      
-      // Method 2: Fallback to window.location.href
+
       setTimeout(() => {
         window.location.href = mailtoLink;
       }, 100);
-      
-      setFeedbackMessage("Opening your email client... If it doesn't open, please contact me directly at john.cheung75@gmail.com");
-      
-      // Clear form after a longer delay to give email client time to open
+
+      setFeedbackMessage(
+        "Opening your email client... If it doesn't open, please contact me directly at john.cheung75@gmail.com"
+      );
+
       setTimeout(() => {
         setFormData({ name: "", email: "", message: "" });
         setFeedbackMessage("");
       }, 5000);
     } catch (error) {
       console.error("Failed to open email client:", error);
-      setFeedbackMessage("Unable to open email client. Please contact me directly at john.cheung75@gmail.com");
+      setFeedbackMessage(
+        "Unable to open email client. Please contact me directly at john.cheung75@gmail.com"
+      );
     }
   };
 
   return (
-    <section id="contact" className="portfolio-contact">
-      <div className="contact-container">
-        <div className="contact-content">
-          <div className="contact-info">
-            <h2 className="section-title">Let's Work Together</h2>
-            <p className="contact-description">
-              I'm always interested in new opportunities and exciting projects.
-              Whether you have a question or just want to say hi, I'll try my best to get back to you!
+    <section id="contact" className="mc-contact">
+      <div className="mc-container">
+        <div className="mc-contact-panel">
+          <div className="mc-contact-info">
+            <span className="mc-section-eyebrow">Get In Touch</span>
+            <h2 className="mc-section-heading">Let&apos;s Work Together</h2>
+            <p className="mc-contact-description">
+              I&apos;m always interested in new opportunities and exciting
+              projects. Whether you have a question or just want to say hi,
+              I&apos;ll try my best to get back to you!
             </p>
-            <div className="contact-links">
-              <a 
+            <div className="mc-contact-links">
+              <a
                 href="mailto:john.cheung75@gmail.com"
-                className="contact-link"
+                className="mc-contact-link"
                 onClick={(e) => {
                   e.preventDefault();
-                  
-                  const email = 'john.cheung75@gmail.com';
-                  
-                  // Direct location change - most reliable for mailto
-                  window.location.href = `mailto:${email}`;
+                  window.location.href = "mailto:john.cheung75@gmail.com";
                 }}
               >
-                <span className="link-icon">✉</span>
-                <span>Contact Me</span>
+                <span className="mc-contact-link-label">
+                  <span className="mc-contact-link-kicker">Email</span>
+                  <span className="mc-contact-link-text">Contact Me</span>
+                </span>
+                <span className="mc-contact-arrow">↗</span>
               </a>
-              <a href="/John_Cheung_Resume.pdf?v=20260721" className="contact-link" target="_blank" rel="noopener noreferrer">
-                <span className="link-icon">📄</span>
-                <span>View Resume</span>
+              <a
+                href="/John_Cheung_Resume.pdf?v=20260721"
+                className="mc-contact-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="mc-contact-link-label">
+                  <span className="mc-contact-link-kicker">PDF</span>
+                  <span className="mc-contact-link-text">View Resume</span>
+                </span>
+                <span className="mc-contact-arrow">↗</span>
               </a>
             </div>
           </div>
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group">
+
+          <form className="mc-contact-form" onSubmit={handleSubmit}>
+            <div className="mc-form-group">
               <input
                 type="text"
                 name="name"
@@ -106,7 +115,7 @@ export const PortfolioContact = () => {
                 required
               />
             </div>
-            <div className="form-group">
+            <div className="mc-form-group">
               <input
                 type="email"
                 name="email"
@@ -116,7 +125,7 @@ export const PortfolioContact = () => {
                 required
               />
             </div>
-            <div className="form-group">
+            <div className="mc-form-group">
               <textarea
                 name="message"
                 placeholder="Your Message"
@@ -126,32 +135,31 @@ export const PortfolioContact = () => {
                 required
               ></textarea>
             </div>
-            <button type="submit" className="btn-primary">
-              Send Message
+            <button type="submit" className="mc-btn-primary mc-submit-btn">
+              Send Message →
             </button>
             {feedbackMessage && (
-              <div className="form-feedback" style={{ 
-                marginTop: '1rem', 
-                padding: '1rem', 
-                backgroundColor: 'rgba(102, 126, 234, 0.1)', 
-                border: '1px solid rgba(102, 126, 234, 0.3)', 
-                borderRadius: '8px',
-                color: '#ffffff',
-                fontSize: '0.9rem'
-              }}>
-                {feedbackMessage}
-              </div>
+              <div className="mc-form-feedback">{feedbackMessage}</div>
             )}
           </form>
         </div>
+
+        <footer className="mc-footer">
+          <p>
+            &copy; {new Date().getFullYear()} John Cheung. All rights reserved.
+          </p>
+          <a
+            href="#hero"
+            className="mc-back-top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            Back to top ↑
+          </a>
+        </footer>
       </div>
-      <footer className="portfolio-footer">
-        <p>&copy; {new Date().getFullYear()} John Cheung. All rights reserved.</p>
-      </footer>
     </section>
   );
 };
-
-
-
-

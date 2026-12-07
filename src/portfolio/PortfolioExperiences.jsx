@@ -1,82 +1,28 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CryptoAlertHero } from "./CryptoAlertHero.jsx";
+import { PORTFOLIO_PROJECTS } from "./projectsData";
 
 export const PortfolioExperiences = () => {
-  const [visibleCards, setVisibleCards] = useState([]);
+  const [visibleCards, setVisibleCards] = useState([0, 1]);
   const sectionRef = useRef(null);
-
-  const experiences = [
-    {
-      title: "Sprout",
-      subtitle: "Phase one: paid alert bot + AI agent training",
-      category: "Product Design",
-      color: "#52B788",
-      link: "/project/crypto-alert-system",
-      image: "/images/scraped/crypto-alert-system.png",
-      animatedPreview: true,
-    },
-    {
-      title: "Yellowheart App",
-      subtitle: "The world's first blockchain ticketing wallet",
-      category: "Mobile App",
-      color: "#FFD700",
-      link: "/project/yellowheart-app",
-      image: "/images/scraped/yellowheart-app.png",
-    },
-    {
-      title: "RelationshipScience",
-      subtitle: "See how you connect to important decision makers",
-      category: "Web Platform",
-      color: "#4A90E2",
-      link: "/project/relationshipscience-com",
-      image: "/images/scraped/relationshipscience.png",
-    },
-    {
-      title: "RelSci Radar",
-      subtitle: "SAS Contact Intelligence Tool",
-      category: "Enterprise Tool",
-      color: "#7B68EE",
-      link: "/project/relsci-radar",
-      image: "/images/scraped/relsci-radar.png",
-    },
-    {
-      title: "Audiyo",
-      subtitle: "The audio social media app",
-      category: "Social Media",
-      color: "#FF6B6B",
-      link: "/project/audiyo",
-      image: "/images/scraped/audiyo.png",
-    },
-    {
-      title: "Digital Payment Engine",
-      subtitle: "A streamlined payments platform",
-      category: "FinTech",
-      color: "#50C878",
-      link: "/project/aig-digital-payment",
-      image: "/images/scraped/aig-payment-engine.png",
-    },
-  ];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index);
-            setVisibleCards((prev) => {
-              if (!prev.includes(index)) {
-                return [...prev, index];
-              }
-              return prev;
-            });
+            const index = parseInt(entry.target.dataset.index, 10);
+            setVisibleCards((prev) =>
+              prev.includes(index) ? prev : [...prev, index]
+            );
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
-    const items = sectionRef.current?.querySelectorAll(".experience-container");
+    const items = sectionRef.current?.querySelectorAll(".mc-exp-card");
     items?.forEach((item) => observer.observe(item));
 
     return () => {
@@ -85,54 +31,86 @@ export const PortfolioExperiences = () => {
   }, []);
 
   return (
-    <section id="experiences" className="portfolio-experiences" ref={sectionRef}>
-      <div className="experiences-container">
-        <div className="section-header">
-          <h2 className="section-title">
-            <span className="big-text-2"></span>
-            <span className="big-text-2"></span>
-            My Experiences
-          </h2>
+    <section id="experiences" className="mc-experiences" ref={sectionRef}>
+      <div className="mc-container">
+        <div className="mc-section-header-row">
+          <div>
+            <span className="mc-section-eyebrow">
+              Selected Work · 01 — 0{PORTFOLIO_PROJECTS.length}
+            </span>
+            <h2 className="mc-section-heading">My Experiences</h2>
+          </div>
+          <p className="mc-section-meta-note">
+            6 product &amp; UX case studies
+          </p>
         </div>
-        <div className="experiences-list">
-          {experiences.map((experience, index) => (
-            <div
-              key={index}
-              className={`experience-container ${visibleCards.includes(index) ? "visible" : ""}`}
+
+        <div className="mc-exp-grid">
+          {PORTFOLIO_PROJECTS.map((experience, index) => (
+            <article
+              key={experience.slug}
+              className={`mc-exp-card ${
+                visibleCards.includes(index) ? "visible" : ""
+              }`}
               data-index={index}
             >
               <Link
                 to={experience.link}
-                className={`experience-image-link${experience.animatedPreview ? " experience-sprout-preview-link" : ""}`}
+                className="mc-exp-media-link"
                 onClick={() => {
                   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
                 }}
               >
                 {experience.animatedPreview ? (
-                  <div className="experience-sprout-preview" aria-hidden="true">
+                  <div
+                    className="experience-sprout-preview mc-exp-sprout"
+                    aria-hidden="true"
+                  >
                     {visibleCards.includes(index) && <CryptoAlertHero />}
                   </div>
                 ) : (
-                  <img
-                    src={experience.image}
-                    alt={experience.title}
-                    className="experience-image"
-                  />
+                  <div className="mc-exp-img-wrap">
+                    <img
+                      src={experience.image}
+                      alt={experience.title}
+                      className="mc-exp-img"
+                      loading="lazy"
+                    />
+                  </div>
                 )}
               </Link>
-              <div className="experience-info-block">
+
+              <div className="mc-exp-body">
+                <div className="mc-exp-top-meta">
+                  <span className="mc-exp-num">
+                    {experience.num} · {experience.tag}
+                  </span>
+                  <span className="mc-exp-category">{experience.category}</span>
+                </div>
+
                 <Link
                   to={experience.link}
-                  className="experience-title-link"
+                  className="mc-exp-title"
                   onClick={() => {
                     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
                   }}
                 >
                   {experience.title}
                 </Link>
-                <h4 className="experience-subtitle">{experience.subtitle}</h4>
+
+                <p className="mc-exp-subtitle">{experience.subtitle}</p>
+
+                <Link
+                  to={experience.link}
+                  className="mc-exp-read-more"
+                  onClick={() => {
+                    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                  }}
+                >
+                  Read Case Study <span>→</span>
+                </Link>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

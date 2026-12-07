@@ -1,10 +1,37 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { PortfolioNav } from "./PortfolioNav.jsx";
 import { CryptoAlertHero } from "./CryptoAlertHero.jsx";
 import { CryptoAlertHeroCanvas } from "./CryptoAlertHeroCanvas.jsx";
+import { SproutSuiteHero } from "./SproutSuiteHero.jsx";
 import { SproutUserFlowMap } from "./SproutUserFlowMap.jsx";
+import { SproutSuiteStudy } from "./SproutSuiteStudy.jsx";
+import { CaseStudyHighlights } from "./CaseStudyHighlights.jsx";
+import {
+  RelSciAbTesting,
+  RelSciStyleGuide,
+  RelSciSitemap,
+  RelSciConversionFlow,
+  RadarPrintFlow,
+} from "./RelSciArtifacts.jsx";
+import { RelSciWireframeRenderer } from "./RelSciWireframes.jsx";
+import { AigUserFlows } from "./AigUserFlows.jsx";
+import { AigCompetitiveAnalysis, AigAutoPayResearch } from "./AigBenchmarks.jsx";
+import {
+  AudiyoElijahSpotlight,
+  AudiyoCompMatrices,
+  AudiyoUserAcquisition,
+  AudiyoPrioritization,
+  AudiyoScreenArchitecture,
+} from "./AudiyoResearch.jsx";
+import {
+  AudiyoElijahStoryboard,
+  AudiyoWireframeShowcase,
+} from "./AudiyoShowcase.jsx";
+import { CaseStudyBottomNav } from "./CaseStudyBottomNav.jsx";
+import { PORTFOLIO_PROJECTS } from "./projectsData.js";
 import "./portfolio.css";
+import "./midnight-coral.css";
 
 /** Random 50/50 between heroes 1 and 2 each page load. */
 function pickCryptoHeroAb() {
@@ -16,6 +43,16 @@ export const ProjectDetail = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [sliderIndices, setSliderIndices] = useState({});
+  const [lightbox, setLightbox] = useState(null);
+
+  useEffect(() => {
+    if (!lightbox) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
   const [abHero] = useState(pickCryptoHeroAb);
   // Explicit /hero/1|2|3 or ?hero= overrides A/B (for testing). Path preferred — chat links strip ?query.
   const forcedHero = heroMode || searchParams.get("hero");
@@ -142,46 +179,7 @@ export const ProjectDetail = () => {
           ]
         },
         {
-          type: "text-image",
-          title: "User Flows",
-          content: "Comprehensive user flow mapping for key user journeys including search, profile viewing, and product discovery.",
-          image: "/images/projects/relationshipscience/user-flow.png",
-          imagePosition: "full"
-        },
-        {
-          type: "text-image",
-          title: "Sitemap",
-          content: "Card sorting exercise with 12 internal subjects to organize information architecture.",
-          image: "/images/projects/relationshipscience/sitemap.png",
-          imagePosition: "full"
-        },
-        {
-          type: "text-image",
-          title: "Homepage Wireframes",
-          content: "Educates user on what RelSci offers. Allows user to easily navigate to key pages on the site.",
-          image: "/images/projects/relationshipscience/homepage-wf.png",
-          imagePosition: "left"
-        },
-        {
-          type: "text-image",
-          title: "Homepage Final Design",
-          content: "Final implementation of the homepage with improved navigation and value proposition.",
-          image: "/images/projects/relationshipscience/homepage-final.png",
-          imagePosition: "right"
-        },
-        {
-          type: "text-image",
-          title: "Profile Page Wireframes",
-          content: "Main entry point to relationshipscience.com. Side navigation for easy access to specific data points. Provides 3 listings per data point to entice user to unlock more listings to further conversion rate. Carousel at bottom of page to navigate the user to key pages on the site.",
-          image: "/images/projects/relationshipscience/profile-wf.png",
-          imagePosition: "left"
-        },
-        {
-          type: "text-image",
-          title: "Profile Page Final Design",
-          content: "Final profile page design with improved data presentation and conversion optimization.",
-          image: "/images/projects/relationshipscience/profile-final.png",
-          imagePosition: "left"
+          type: "relsci-sitemap"
         },
         {
           type: "stakeholder-grid",
@@ -204,10 +202,10 @@ export const ProjectDetail = () => {
             { src: "/images/projects/relationshipscience/relpro-logo.png", alt: "RelPro" }
           ],
           slides: [
-            { src: "/images/projects/relationshipscience/comparison-chart1.png", alt: "Comparison Chart 1" },
-            { src: "/images/projects/relationshipscience/comparison-chart2.png", alt: "Comparison Chart 2" },
+            { src: "/images/projects/relationshipscience/sharp/comparison-chart1.png", alt: "Comparison Chart 1" },
+            { src: "/images/projects/relationshipscience/sharp/comparison-chart2.png", alt: "Comparison Chart 2" },
             { src: "/images/projects/relationshipscience/linkedin-comparison.png", alt: "LinkedIn Comparison" },
-            { src: "/images/projects/relationshipscience/boardex-comparison.png", alt: "BoardEx Comparison" },
+            { src: "/images/projects/relationshipscience/sharp/boardex-comparison.png", alt: "BoardEx Comparison" },
             { src: "/images/projects/relationshipscience/relpro-comparison.png", alt: "RelPro Comparison" }
           ]
         },
@@ -253,40 +251,43 @@ export const ProjectDetail = () => {
           objectives: ["Showcase", "Educate", "Lead to Conversion"]
         },
         {
+          type: "relsci-conversion-flow"
+        },
+        {
           type: "wireframes-grid",
-          title: "Wireframes",
+          title: "Wireframes → Final Designs",
           wireframeSets: [
             {
               name: "Homepage",
-              description: ["Educates user on what RelSci offers", "Allows user to easily navigate to key pages on the site"],
+              description: ["Educates visitors on what RelSci offers", "Makes navigating to key product pages effortless"],
               images: [
-                { src: "/images/projects/relationshipscience/WF1.png", alt: "Homepage Wireframe" },
-                { src: "/images/projects/relationshipscience/homepage-final.png", alt: "Homepage Final Design" }
+                { wfId: "home", alt: "Homepage Wireframe", label: "Wireframe · Vector" },
+                { src: "/images/projects/relationshipscience/sharp/homepage-final.png", alt: "Homepage Final Design", label: "Final Design" }
               ]
             },
             {
-              name: "Profile",
+              name: "Profile Page",
               description: [
-                "Main entry point to relationshipscience.com",
-                "Side navigation for easy access to specific data points",
-                "Provides 3 listings per data point to entice user to unlock more listings to further conversion rate",
-                "Carousel at bottom of page to navigate the user to key pages on the site"
+                "Main organic entry point to relationshipscience.com",
+                "Side navigation for fast jumping to specific executive data points",
+                "Shows 3 teaser listings per section to drive Pro trial conversion",
+                "Bottom carousel guiding users to key product pages"
               ],
               images: [
-                { src: "/images/projects/relationshipscience/WF2.png", alt: "Profile Wireframe" },
-                { src: "/images/projects/relationshipscience/profile-final.png", alt: "Profile Final Design" }
+                { wfId: "profile", alt: "Profile Wireframe", label: "Wireframe · Vector" },
+                { src: "/images/projects/relationshipscience/sharp/profile-final.png", alt: "Profile Final Design", label: "Final Design" }
               ]
             },
             {
               name: "What Is RelSci?",
               description: [
-                "Educates user on the What? and How? of RelSci",
-                "Provides case studies",
-                "Navigates user to product offerings"
+                "Clearly explains the What and How of RelSci",
+                "Highlights customer case studies",
+                "Routes prospects straight into product offerings"
               ],
               images: [
-                { src: "/images/projects/relationshipscience/WF3.png", alt: "What is RelSci Wireframe" },
-                { src: "/images/projects/relationshipscience/what-is-relsci-final.png", alt: "What is RelSci Final Design" }
+                { wfId: "what-is", alt: "What is RelSci Wireframe", label: "Wireframe · Vector" },
+                { src: "/images/projects/relationshipscience/sharp/what-is-relsci-final.png", alt: "What is RelSci Final Design", label: "Final Design" }
               ]
             }
           ]
@@ -307,21 +308,10 @@ export const ProjectDetail = () => {
           ]
         },
         {
-          type: "ab-testing-grid",
-          title: "A/B testing with VWO",
-          tests: [
-            { image: "/images/projects/relationshipscience/ab-test-1.png", caption: "Removing upsell message and center CTA button" },
-            { image: "/images/projects/relationshipscience/ab-test-2.png", caption: "CTA Button Color Change" },
-            { image: "/images/projects/relationshipscience/ab-test-3.png", caption: "Background image exploration" }
-          ]
+          type: "relsci-ab-testing"
         },
         {
-          type: "text-image",
-          title: "UI Style Guide",
-          content: "Comprehensive UI style guide establishing design system, typography, colors, and component patterns.",
-          image: "/images/projects/relationshipscience/ui-style-guide.png",
-          imagePosition: "full",
-          backgroundColor: "white"
+          type: "relsci-style-guide"
         }
       ]
     },
@@ -372,11 +362,7 @@ export const ProjectDetail = () => {
           gif: "/images/projects/relsci-radar/ezgif-maker.gif"
         },
         {
-          type: "text-image",
-          title: "User Flow - Print Report",
-          content: "User flow for printing briefing reports with specific dates and interaction breakdowns.",
-          image: "/images/projects/relsci-radar/radar-user-flow.png",
-          imagePosition: "full"
+          type: "radar-print-flow"
         },
         {
           type: "gif",
@@ -418,100 +404,48 @@ export const ProjectDetail = () => {
         {
           type: "text-image",
           title: "Initial User Test",
-          content: "The stakeholder had some screen flows designed. I tested those screens among my user base and also performed my own analysis of the screen flows.",
+          content: "The stakeholder had initial screen flows designed. I tested those screens with target users and ran a heuristic review against iOS Human Interface Guidelines.",
           image: "/images/projects/audiyo/initial-test.png",
           imagePosition: "full"
         },
         {
-          type: "text-image",
-          title: "User Personas",
-          content: "I used the information I gathered from the user interviews; noticing trends in reasons for social channel usage, what engages them, usage goals, and pain points, to create personas that will use the app differently enough to demonstrate the robustness of features and functionalities.",
-          image: "/images/projects/audiyo/user-persona.png",
-          imagePosition: "full"
-        },
-        {
-          type: "text-image",
-          title: "Primary Persona - Elijah",
-          content: "Elijah represents the primary user persona for Audiyo - a college student who uses social media to connect with friends and share experiences through audio.",
-          image: "/images/projects/audiyo/elijah-persona.png",
-          imagePosition: "full"
-        },
-        {
-          type: "text",
-          title: "Elijah's User Journey",
-          content: "It's a beautiful spring afternoon and Elijah is sitting on campus grounds with a small group of friends. They've laid out a blanket on the grass and they're sitting in a circle just talking about their day. There are backpacks everywhere. One of Elijah's friend is messing around on the guitar. Elijah gets a notification on his phone that 2 people are listening to his Audiyo. He taps on the notification to see who is looking at his posts. He turns to the girl that he likes to show her a cool Audiyo that he saved(saved is easier to access than seeing a whole list of likes). She laughs. Elijah asks his friend with the guitar to play something, he records an Audiyo of himself singing and posts it.",
-          backgroundColor: "dark"
+          type: "audiyo-elijah-spotlight"
         },
         {
           type: "competitive-analysis-audiyo",
           title: "Competitive Analysis",
-          content: "I chose 4 social media apps that I thought researching would highly benefit the direction of this project:",
+          content: "I chose 4 social media apps whose engagement models would directly inform Audiyo's direction:",
           competitors: [
             {
               name: "Soundbyte",
               image: "/images/projects/audiyo/soundbyte.png",
-              description: "An app that is a direct competitor of Audiyo! The premise is the same. Audiyo!, however will do it better with a more engaging experience and more appealing and effective UI design."
+              description: "A direct audio-social competitor with a similar premise — our opportunity was delivering a far more engaging experience and cleaner iOS UI."
             },
             {
               name: "Twitter",
               image: "/images/projects/audiyo/twitter.png",
-              description: "If Audiyo! was going to be a Twitter but with sound, then I had to examine the experiences that made this social channel wildly successful. The core age group that Audiyo! is trying to reach is the same as Twitter's."
+              description: "If Audiyo! was going to be Twitter with sound, dissecting Twitter's fast feed and discovery loops was essential for reaching the same core demographic."
             },
             {
               name: "Instagram",
               image: "/images/projects/audiyo/instagram.png",
-              description: "Again I had to dissect the user experience model to understand what goes behind the experience that will attract a large user base. Same core demographic."
+              description: "Examined Instagram's visual feed rhythm, creation flow, and profile hierarchy — patterns already second-nature to our target 18–24 users."
             },
             {
               name: "Snapchat",
               image: "/images/projects/audiyo/snapchat.png",
-              description: "Another successful image/video based social channel that has a large social community. Same core demographic."
+              description: "Studied Snapchat's spontaneous capture ergonomics and thumb-zone controls for quick, low-friction creation among young users."
             }
           ]
         },
         {
-          type: "text-image",
-          title: "Competitive Element Analysis",
-          content: "Analyzing the elements helped me realize what features and functionalities I needed to consider to create an awesome social channel experience. There has to be a home feed where the user can view posts, share posts, and comment. This promotes repeat app interaction which ultimately leads to a large user base acquisition. The user has to be able to find and add people, which will widen the users reach thus promote app engagement. Ability to explore and discover content to further app engagement.",
-          image: "/images/projects/audiyo/competitive-element-analysis.png",
-          imagePosition: "full"
+          type: "audiyo-comp-matrices"
         },
         {
-          type: "text-image",
-          title: "Competitive Layout Analysis",
-          content: "",
-          image: "/images/projects/audiyo/competitive-layout-analysis.png",
-          imagePosition: "full"
+          type: "audiyo-user-acquisition"
         },
         {
-          type: "user-acquisition",
-          title: "User Acquisition",
-          content: "I used social media channels like Facebook and email to acquire a large user pool. I then used a survey to find out what channels they used and how much time daily was spent on these social channels. The sweet spot is the 18-24 age bracket that are on the social channels 2 hours or more on a daily basis. It would be interesting to find out what elements keep them engaged, and what motivates their use.",
-          surveyImages: [
-            "/images/projects/audiyo/survey1.png",
-            "/images/projects/audiyo/survey2.png",
-            "/images/projects/audiyo/survey3.png"
-          ],
-          chartImage: "/images/projects/audiyo/user-acquisition-chart.png"
-        },
-        {
-          type: "user-flow-audiyo",
-          title: "Elijah's User Flow",
-          flows: [
-            { image: "/images/projects/audiyo/flow1.png", description: "He taps on the Audiyo! notification." },
-            { image: "/images/projects/audiyo/flow2.png", description: "After he sees who's listening to his Audiyos, he goes to his profile." },
-            { image: "/images/projects/audiyo/flow3.png", description: "After checking his updated followers, he taps on his saved Audiyos." },
-            { image: "/images/projects/audiyo/flow4.png", description: "He taps play on the first Audiyo! to impress his female friend." },
-            { image: "/images/projects/audiyo/flow5.png", description: "His group of friends listen in and feel inspired to record their own." },
-            { image: "/images/projects/audiyo/flow6.png", description: "He asks his friend with the guitar to start playing, as he taps record." },
-            { image: "/images/projects/audiyo/flow7.png", description: "Elijah taps done once he's done recording." },
-            { image: "/images/projects/audiyo/flow8.png", description: "He taps to add a photo" },
-            { image: "/images/projects/audiyo/flow9.png", description: "He chooses to snap a photo" },
-            { image: "/images/projects/audiyo/flow10.png", description: "The camera interface comes up" },
-            { image: "/images/projects/audiyo/flow11.png", description: "He crops the image easily" },
-            { image: "/images/projects/audiyo/flow12.png", description: "He finishes by naming the Audiyo!" },
-            { image: "/images/projects/audiyo/flow13.png", description: "After he taps Done, the new Audiyo! appears on his Home feed." }
-          ]
+          type: "audiyo-elijah-storyboard"
         },
         {
           type: "features-needed",
@@ -533,148 +467,14 @@ export const ProjectDetail = () => {
           ]
         },
         {
-          type: "text-image",
-          title: "Features Prioritization Matrix",
-          content: "",
-          image: "/images/projects/audiyo/features-prioritization1.png",
-          imagePosition: "full"
+          type: "audiyo-prioritization"
         },
         {
-          type: "text-image",
-          title: "",
-          content: "",
-          image: "/images/projects/audiyo/features-prioritization2.png",
-          imagePosition: "full"
+          type: "audiyo-screen-architecture"
         },
         {
-          type: "text-image",
-          title: "Elijah's Screens Features",
-          content: "",
-          image: "/images/projects/audiyo/elijah-screens-features.png",
-          imagePosition: "full"
-        },
-        {
-          type: "wireframes-audiyo",
-          title: "Wireframes",
-          wireframeSets: [
-            {
-              name: "Activity Screen",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/activity1.png",
-                  description: "1. Favorites icon is easily accessible. 1. Stakeholder wanted to try using a fire icon. 2. Adopted Instagram's layout style so that it would be familiar to users. Wanted to make it slightly different by using icons instead of words."
-                },
-                {
-                  image: "/images/projects/audiyo/activity2.png",
-                  description: "1. Using a more familiar icon for Favorites. Users didn't know what the fire icon was. 2. Users didn't understand the icons during user testing. 3. Using a brighter more vibrant green to continue stakeholder's color palette choice. Experimented with using brown to complement the vibrant green to provide contrast."
-                },
-                {
-                  image: "/images/projects/audiyo/activity3.png",
-                  description: "1. I decided on a purple to blue gradient for the main color to give the header/footer bar some depth and character. Users did not appreciate the vibrant green at all. 2. Decided to keep the green from the previous iteration as a complementary color. 3. Made the Create button more important with design treatment and size increase. 4. Incorporating logo to represent Activity."
-                }
-              ]
-            },
-            {
-              name: "Profile Screen",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/profile1.png",
-                  description: "1. Chose a landscape image orientation to accommodate for the length of the sound wave from left to right."
-                },
-                {
-                  image: "/images/projects/audiyo/profile2.png",
-                  description: "1. Recommended that the CoLab feature made sense in the profile, because users receive CoLab requests in the Inbox. 2. Simplified stat icons. 3. Removed double line between Audiyos to fit more content on the screen."
-                },
-                {
-                  image: "/images/projects/audiyo/profile3.png",
-                  description: "1. Changed to Me, to help make the app for personable. 2. Simplified CoLab icon. 3. Added an Inbox notification view."
-                }
-              ]
-            },
-            {
-              name: "Favorites Screen",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/favorites1.png",
-                  description: "According to the interviews, my user pool they wanted the ability to access their favorite content with ease, so I recommended that the Favorites icon be placed at the top right in the header."
-                },
-                {
-                  image: "/images/projects/audiyo/favorites2.png",
-                  description: "The stakeholder wanted to the ability to quickly \"listen/(follow)\"."
-                },
-                {
-                  image: "/images/projects/audiyo/favorites3.png",
-                  description: "I recommend having the stats in gray to give the Feed screens some contrast between elements."
-                }
-              ]
-            },
-            {
-              name: "Record Audiyo Screen",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/record1.png",
-                  description: "The first iteration of the recording process involved the user pressing the record button, the inner circle would then transition into a stop icon, then transition to a play icon. The user needed the ability to import sound files from his/her device. However, the stakeholder wanted the user to have the ability to record different sound segments."
-                },
-                {
-                  image: "/images/projects/audiyo/record2.png",
-                  description: "Through user testing I found out from users what common practices they use/are used to for recording different segments of video/sound. So here, the user holds down to record. Recording stops when they release. And hold down to record more."
-                },
-                {
-                  image: "/images/projects/audiyo/record3.png",
-                  description: "I recommended occasional on-boarding messages where deemed helpful to the user."
-                }
-              ]
-            },
-            {
-              name: "Add Podcast Downloads",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/podcast1.png",
-                  description: ""
-                },
-                {
-                  image: "/images/projects/audiyo/podcast2.png",
-                  description: "Midway through the project, realizing the potential of this app to be more than just a platform to share sounds and recorded clips, I implemented the Add Podcast feature, so that familiar voices and influential personalities can be shared, adding more value to the app. Users really liked the addition of this feature and found value in it."
-                }
-              ]
-            },
-            {
-              name: "Audiyo Created Screen",
-              iterations: [
-                {
-                  image: "/images/projects/audiyo/created1.png",
-                  description: "Initial thought on the design of the sound wave: that it should be colorful and vibrant, full of life. When recording is finished, the user has options to record again or put a filter on the Audiyo."
-                },
-                {
-                  image: "/images/projects/audiyo/created2.png",
-                  description: "1. Changed the Audiyo visual representation to something more organic and loose, so that when played it almost feels alive. 2. Recommended icons to replace text. 3. Implemented actions in circles to have better visual synergy with the Record button."
-                },
-                {
-                  image: "/images/projects/audiyo/created3.png",
-                  description: "Dialed back the background image to better highlight the Audiyo wave and the actionable elements."
-                }
-              ]
-            },
-            {
-              name: "Sharing Flow",
-              type: "sharing",
-              initialFlow: [
-                { image: "/images/projects/audiyo/sharing-initial1.png" },
-                { image: "/images/projects/audiyo/sharing-initial2.png" },
-                { image: "/images/projects/audiyo/sharing-initial3.png" },
-                { image: "/images/projects/audiyo/sharing-initial4.png" }
-              ],
-              initialDescription: "The initial share preparation process involved a rectangular image box to accommodate the Audiyo dimensions. The categorizing method would require the user to label the Audiyo with pre-selected categories. The Tag People and Add Location would behave in the same way. It would take you to a different screen and then back to the Share To screen. The user also could choose to post to Listeners to send a CoLab to friends by toggling the secondary navigation on top.",
-              finalFlow: [
-                { image: "/images/projects/audiyo/sharing-final1.png" },
-                { image: "/images/projects/audiyo/sharing-final2.png" },
-                { image: "/images/projects/audiyo/sharing-final3.png" },
-                { image: "/images/projects/audiyo/sharing-final4.png" }
-              ],
-              finalDescription: "I tested this flow with users and although they didn't mind the initial process, they thought this was more a modern and streamlined approach. Users also thought having channels/categories was limiting and suggested using hashtags. In this flow, the user is able to: Add People, Location, and post without leaving the screen. The Share to other social channels option pops up as an overlay after the task is done."
-            }
-          ]
-        },
+          type: "audiyo-wireframe-showcase"
+        }
       ]
     },
     "aig-digital-payment": {
@@ -686,32 +486,13 @@ export const ProjectDetail = () => {
       description: "Design a Digital Payments Interface that AIG can present to various levels of sale teams to utilize across the entire AIG digital ecosystem. The DPI should allow the user to add/manage credit card(s) and/or bank account as well as, set up recurring payments. The interface should be product neutral: a white label solution.",
       sections: [
         {
-          type: "text-image",
-          title: "Competitive Analysis",
-          content: "Our team started with the research of best practices of existing payment platforms. We analyzed specific elements, features, transitions, and interactions that we thought would work on our project. The goal was to create an experience that is simple, is easy to use, and has a clean interface. Our team conducted an onsite (Charlotte, NC) white-boarding session with the dev team and stakeholders to establish sprint deliverables. We had two days to create lo-fidelity wireframes to present to stakeholders. These wireframes illustrated multiple user journeys, interactions, and transitions.",
-          image: "/images/projects/aig-digital-payment/competitive-analysis.png",
-          imagePosition: "full"
+          type: "aig-competitive-analysis"
         },
         {
-          type: "text-image",
-          title: "User Flows",
-          content: "Adding Credit Card Info or Bank Account",
-          image: "/images/projects/aig-digital-payment/user-flows.png",
-          imagePosition: "full"
+          type: "aig-user-flows"
         },
         {
-          type: "text-image",
-          title: "User Flows",
-          content: "Make a Payment",
-          image: "/images/projects/aig-digital-payment/make-payment-flow.png",
-          imagePosition: "full"
-        },
-        {
-          type: "text-image",
-          title: "Enrolling in Auto-Pay Flow Research",
-          content: "During the competitive research, our team realized that the ability to set up recurring payments (a requirement that wasn't on the original brief) was important for a better user experience. We took the initiative of conducting some research into the space of recurring payments, or what we call Auto-Pay. We analyzed different recurring payment/auto-pay enrollment flows belonging to various banking institutions: Chase, Citi, American Express, and Bank Of America. We chose Citi because it was best aligned with the AIG business model/user needs.",
-          image: "/images/projects/aig-digital-payment/citi-autopay.png",
-          imagePosition: "full"
+          type: "aig-autopay-research"
         },
         {
           type: "iterations",
@@ -932,121 +713,77 @@ export const ProjectDetail = () => {
     },
     "crypto-alert-system": {
       title: "Sprout",
-      productLine: "Real-Time Crypto Alert System",
-      subtitle: "Training a fully autonomous AI trading agent from real-world crypto traders",
-      category: "Product Design",
+      productLine: "End-to-End Crypto Trading UX Suite",
+      subtitle: "Five connected products—Telegram Alert Bot, AI Trading Agent, Zero-Fee Trading Bot, TrenchPulse, and Bottom Watch—designed as one clear workflow from market discovery to trade execution",
+      category: "Product Suite",
       color: "#52B788",
       heroImage: "/images/hero/crypto-alert-hero.png",
-      description: "Sprout’s north star is twofold: train a fully autonomous AI trading agent from real-world trader behavior, and ship the Telegram alert bot itself as a paid product. Phase one must earn trust with real crypto traders first—because only a system traders actually use can produce the judgment, sequences, and outcomes needed for agent training, and only a trusted bot can sustain a paid rollout. This case study covers building that Phase-one bot: multi-chain Discovery, Migration, Pump, Dump, Bounce, and Reclaim alerts, reconstructed from trader interviews, product chats, live incident screenshots, accuracy reporting, and paper-trading outcomes.",
+      description: "Sprout evolved from a single Telegram alert bot into a five-product real-time trading suite spanning chat alerts, a floating browser trade panel, a mobile web app, native Mac desktop apps, and an AI trading assistant. Rather than cramming every job into one overwhelming dashboard, each product handles one clear step—Sense whether the market is active (TrenchPulse), Detect sudden moves and rebounds (TG Bot + Bottom Watch), Validate chart trends and safety rules (Trading Agent), and Execute zero-fee trades right beside the chart (Sol Trading Bot + CC Trade).",
       opportunity: [
-        "An autonomous trading agent is only as good as the real-world trader behavior it learns from",
-        "A paid bot only works if traders trust alerts enough to keep paying for them",
-        "Traders will not generate usable signal—or subscription value—if alerts are late, noisy, contradictory, or untrustworthy",
-        "Memecoin markets move faster than continuous human monitoring can sustain"
+        "Active traders juggle disconnected tools—trading bots that charge 1% fees per trade, noisy alert chats, scattered market tabs, and black-box automation",
+        "An AI trading assistant is only as trustworthy as the live data, chart checks, and strict safety rules protecting it",
+        "Trading during quiet market hours, missing rebounds after price drops, and copy-pasting between charts and chat apps quietly cost traders money",
+        "Each moment in a trade calls for a different interface—from 2-second desktop gauges to one-tap execution overlays"
       ],
       objective: [
-        "Make the Phase-one bot useful enough that real traders stay engaged",
-        "Make lifecycle moments glanceable and actionable inside Telegram",
-        "Capture clean, auditable trader decisions and outcomes as future training fuel",
-        "Prove alert value honestly before paid rollout and before treating the bot as agent-training infrastructure"
+        "Design five focused products that share one live signal stream, one plain visual language, and one consistent trust model",
+        "Eliminate 1% platform fees and tab-switching friction with fast, zero-fee trading that keeps wallet keys safely on the user's computer",
+        "Give traders a clear read on overall market activity (TrenchPulse) and vetted price rebounds (Bottom Watch) before risking money",
+        "Build transparent AI trading (Trading Agent) with 1-minute chart sanity checks, inspectable risk rules, and weekly self-reviews"
       ],
-      finalProduct: "Phase one: a four-chain Telegram alert and review system—lifecycle vocabulary, risk scans, watchlist/wallet controls, catchup and win-rate reporting, accuracy instrumentation, and a paper-trading loop. The bot is both a future paid product and the living system traders use while we harden reliability and collect the behavioral evidence required to train a fully autonomous AI trading agent.",
+      finalProduct: "A live five-product suite: (1) TG Alert Bot tracking price stages across 4 blockchain networks (Solana, Base, BSC, Robinhood), (2) AI Trading Agent with 1-minute chart checks, built-in risk guardrails, a live practice-trading dashboard, and weekly AI post-mortems, (3) Sol Trading Bot + CC Trade Chrome panel for zero-fee trading with live buy/sell pressure, (4) TrenchPulse mobile & Mac market-activity radar, and (5) Bottom Watch vetted rebound radar with desktop bounce alerts.",
       strategy: [
-        "Ship a trader-useful bot before optimizing for autonomy or monetization",
-        "Treat delivery latency, queue capacity, and state persistence as UX—and as training-data quality",
-        "Design cards around market-cap language and one-tap chart access so decisions are explicit",
-        "Convert every high-severity miss into a regression fixture, a cleaner training signal, and a reason someone would or would not pay"
+        "Put every trader job on its most natural device instead of forcing a single cluttered web dashboard",
+        "Treat alert speed, price freshness, and local key security as core user experience—not invisible backend details",
+        "Turn every real Phase-1 pain point (missed rebounds, quiet-market losses, 1% bot fees) into a dedicated product improvement",
+        "Pair 2-second visual gauges (Pulse Score, Peak-to-Floor bar, Buy Pressure bar) with full history logs and honest performance metrics"
       ],
       kpis: [
-        "Trader engagement and trust in alert usefulness",
-        "Lifecycle sequence fidelity toward an 80% target",
-        "Event-to-delivery latency under hot-market load",
-        "Entry-alert outcome quality at +15m and +1h",
-        "Duplicate, stale-quote, and silent-failure rates that would poison agent training—or kill a paid product"
+        "Whether traders trust alerts enough to keep using them daily",
+        "Alert sequence accuracy (catching rise → drop → rebound in order) toward an 80% goal",
+        "Speed from live market move to alert delivery during peak traffic",
+        "How often buy-style alerts move up 15 minutes and 1 hour later",
+        "Keeping duplicates, outdated prices, and silent failures near zero so neither users nor AI training get misled"
       ],
       sections: [
-        {
-          type: "text",
-          title: "Research Approach",
-          intro: "This case study is Phase one of a longer arc: make a bot real traders trust—fit to sell as a paid product and fit to train an autonomous AI trading agent. Evidence is retrospective and triangulated across discovery interviews, product chats, live incident evidence, and outcome metrics.",
-          content: [
-            "Interviewed 4 traders about monitoring pain points and what they wished a bot could do to help discover optimal buying opportunities—without living in charts all day",
-            "Those interviews shaped early problem framing (missed migrations, noisy signals, unclear next actions) and the Discovery → alert → chart handoff",
-            "Additional qualitative themes from 12 sanitized Claude development chats (genesis → multi-chain) plus incident-driven Cursor sessions",
-            "Visual evidence from Telegram alert cards and GMGN chart screenshots pasted during live investigations",
-            "Quantitative evidence from delivered events, suppression decisions, a July 17 accuracy snapshot, and simulated paper trades",
-            "Ongoing feedback from one primary expert operator and early approved users; moderated multi-user usability testing remains next-phase"
-          ],
-          backgroundColor: "dark"
-        },
-        {
-          type: "stakeholder-grid",
-          title: "Personas",
-          tone: "ink",
-          items: [
-            {
-              title: "Alex — Trencher (Power User)",
-              content: "Monitors many tokens across chains, tunes thresholds, and investigates every miss with screenshots and logs. Needs speed, auditability, and settings that never silently override chosen values. Pain: filter claims that still fire, missed migrations, and empty/stale cards after successful actions.",
-              bgColor: "white",
-              textColor: "black"
-            },
-            {
-              title: "Sam — Active Trader",
-              content: "Wants actionable alerts without managing infrastructure. Understands basic chart and risk concepts, and expects every card to open a chart and offer clear next actions. Pain: contradictory Pump/Dump/Bounce sequences, late reclaim cards, and unclear win-rate language.",
-              bgColor: "light",
-              textColor: "black"
-            },
-            {
-              title: "Jordan — Normie",
-              content: "Wants fewer decisions and safer defaults. More likely to interpret risk badges as guarantees and to abandon the product after confusing automation. Needs presets, plain-language explanations, and explicit uncertainty. Pain: dense numeric settings, mayhem/filter noise, and ambiguous silence.",
-              bgColor: "white",
-              textColor: "black"
-            }
-          ]
-        },
-        {
-          type: "info-block",
-          title: "Persona note",
-          content: "Personas are provisional behavioral segments grounded in the 4 discovery interviews, live journeys, and chat evidence. They are design tools for prioritization—not statistically validated demographic personas from a large-scale study."
-        },
         {
           type: "stakeholder-grid",
           title: "User Feedback That Drove Decisions",
           tone: "ink",
           items: [
             {
-              title: "Catch migrations or lose the job",
-              content: "Reported: “What’s the point of the alerts if we’re not catching migrations.” Migration misses became a top trust failure and multi-chain expansion priority.",
+              title: "Catch new exchange listings or lose trust",
+              content: "Reported: “What’s the point of the alerts if we’re not catching migrations.” Missing newly listed tokens ('migrations' onto public exchanges) became our #1 fix and drove multi-network expansion.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Speak chart language",
-              content: "Reported: “Reversal” felt like implementation jargon. Renamed to Bounce. Market cap—not price—became the primary language on cards.",
+              title: "Use plain chart language",
+              content: "Reported: “Reversal” sounded overly technical. We renamed it to Bounce, and displayed total market value (market cap) rather than tiny fractional coin prices on every card.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "Positions must match wallet truth",
-              content: "Reported: “That’s poor UX… any token bought should automatically be created as a position.” Post-buy empty cards and delayed refresh collapsed trust.",
+              title: "Tracked holdings must match real balances",
+              content: "Reported: “That’s poor UX… any token bought should automatically be created as a position.” Blank cards or slow balance updates right after buying immediately broke user confidence.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Action parity everywhere",
-              content: "Scan, migration, and positions cards needed the same buy/sell/scan controls. Missing buttons on one surface made the bot feel unfinished.",
+              title: "Keep action buttons consistent everywhere",
+              content: "Risk scan cards, new-listing alerts, and portfolio cards all needed the same Buy, Sell, and Scan buttons. Missing controls on one card made the product feel unfinished.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "Fewer, more accurate signals",
-              content: "Mayhem tokens still pinging after supposed filters destroyed confidence faster than silence. Strong Buys on downtrends forced threshold and baseline redesign.",
+              title: "Send fewer, higher-quality alerts",
+              content: "High-risk junk tokens still triggering alerts after filters were turned on hurt trust faster than silence. Buy alerts firing during crashes forced a full alert-rule redesign.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Settings are contracts",
-              content: "An explicit user threshold was silently raised, suppressing a live migration. Restored and documented as an Alert Contract: no silent overrides.",
+              title: "User settings are a promise",
+              content: "An automatic change quietly raised a user's alert threshold and hid a live listing. We fixed it and created a strict 'Alert Contract': user settings are never silently overridden.",
               bgColor: "light",
               textColor: "black"
             }
@@ -1054,165 +791,85 @@ export const ProjectDetail = () => {
         },
         {
           type: "text-image",
-          title: "Solution Surface: Discovery → Watchlist Handoff",
-          content: "Early product value was noticing market-ready tokens without babysitting launchpads. Discovery/New cards auto-add high-activity tokens and expose market-cap, volume, and a one-tap GMGN link—turning a feed ping into a watchable opportunity for Active Trader and Trencher personas.",
+          title: "Solution Surface: New Discovery → Watchlist Handoff",
+          content: "Early value came from spotting active new tokens without staring at launch feeds all day. Discovery cards automatically add surging tokens to a trader's watchlist and show total market value, 5-minute trading volume, and a one-tap live chart link.",
           image: "/images/projects/crypto-alert-system/discovery-autoadd.png",
           imagePosition: "full"
         },
         {
           type: "features",
-          title: "Product Evolution",
-          content: "Phase one shifted through five user-job stages so the bot could become trustworthy enough to sell—and trustworthy enough to later train an autonomous agent.",
+          title: "How Phase 1 Evolved",
+          content: "The alert bot matured through five clear stages so it could earn daily trader trust and serve as a reliable foundation for the rest of the suite.",
           features: [
-            "Notifier → screener: quality context and organic Discovery",
-            "Single-chain → multi-chain: explicit chain identity and provenance",
-            "More alerts → clearer lifecycle: Pump, Dump, Bounce, Reclaim",
-            "Opaque behavior → auditable behavior: logs, replay, accuracy",
-            "Signal confidence → value validation: paper trading against alerts"
+            "Simple notifier → smart screener with quality filters and automatic discovery",
+            "Single network → four networks with clear network names on every card",
+            "Noisy pings → clear price stages (New Listing, Rally, Drop, Bounce, Recovery)",
+            "Black-box alerts → transparent logs, replay tests, and accuracy tracking",
+            "Gut-feel alerts → simulated 'paper' trading to test whether alerts actually perform"
           ]
         },
         {
           type: "mvp-dark",
-          title: "Lifecycle Mental Model",
+          title: "Price-Stage Mental Model",
           tone: "ink",
           features: [
-            "Discovery / Migration — why this token matters now",
-            "Pump (seed / continuation / strong / reclaim) — upside moments",
-            "Dump from high — fresh breakdown from session high",
-            "Bounce — confirmed leave from a structural floor",
-            "Review — catchup, win rate, accuracy, paper PnL"
+            "Discovery / New Listing — why this token is suddenly getting attention",
+            "Pump (Rally) — early surge, continuation, or recovery to new highs",
+            "Dump from High — sharp sell-off after hitting a session peak",
+            "Bounce — confirmed rebound off a clear price floor",
+            "Review — Catchup summaries, Win Rate, Accuracy, and Simulated Profit/Loss"
           ],
-          objectives: ["Comprehension", "Continuity", "Calibrated trust"]
-        },
-        {
-          type: "user-flows",
-          title: "Basic User Flows",
-          intro: "Mapped in classic screen / action notation—rectangles are surfaces, diamonds are what the trader does.",
-          flows: [
-            {
-              name: "Catch a new opportunity",
-              persona: "Sam — Active Trader",
-              goal: "Notice a token worth watching without babysitting launchpads.",
-              nodes: [
-                { id: "c1", type: "screen", label: "Telegram chat" },
-                { id: "c2", type: "action", label: "Search “Migrated”" },
-                { id: "c3", type: "action", label: "Click most recent migration" },
-                { id: "c4", type: "screen", label: "Alert card" },
-                { id: "c5", type: "action", label: "Click chart link" },
-                { id: "c6", type: "screen", label: "GMGN chart" }
-              ],
-              branchFrom: "c6",
-              branches: [
-                [
-                  { id: "c7", type: "action", label: "Remove from Watchlist" },
-                  { id: "c8", type: "screen", label: "Watchlist updated" }
-                ],
-                [
-                  { id: "c9", type: "action", label: "Click Buy" },
-                  { id: "c10", type: "screen", label: "Position created" }
-                ]
-              ]
-            },
-            {
-              name: "Act on a live move",
-              persona: "Sam — Active Trader",
-              goal: "Respond to Pump, Dump, or Bounce while the move is still useful.",
-              nodes: [
-                { id: "a1", type: "screen", label: "Telegram chat" },
-                { id: "a2", type: "action", label: "Receives Pump / Dump / Bounce" },
-                { id: "a3", type: "screen", label: "Lifecycle alert card" },
-                { id: "a4", type: "action", label: "Reads what happened + why" },
-                { id: "a5", type: "action", label: "Taps chart" },
-                { id: "a6", type: "screen", label: "Chart view" }
-              ],
-              branchFrom: "a6",
-              branches: [
-                [
-                  { id: "a7", type: "action", label: "Taps Buy or Sell" },
-                  { id: "a8", type: "screen", label: "Position updated" }
-                ],
-                [
-                  { id: "a11", type: "action", label: "Dismisses alert" },
-                  { id: "a12", type: "screen", label: "Back to chat" }
-                ]
-              ]
-            },
-            {
-              name: "Review after stepping away",
-              persona: "Alex — Trencher (Power User)",
-              goal: "Catch up on what happened, then use that session data to inform final conversion.",
-              nodes: [
-                { id: "r1", type: "screen", label: "Telegram chat" }
-              ],
-              branchFrom: "r1",
-              branches: [
-                [
-                  { id: "r2", type: "action", label: "Type catchup command" },
-                  { id: "r3", type: "screen", label: "Catchup summary report" },
-                  { id: "r4", type: "action", label: "Click top gainer token name" },
-                  { id: "r5", type: "screen", label: "GMGN chart" },
-                  { id: "r6", type: "action", label: "Clicks Buy" }
-                ],
-                [
-                  { id: "r7", type: "action", label: "Type winrate command" },
-                  { id: "r8", type: "screen", label: "Win Rate report" },
-                  { id: "r9", type: "action", label: "Click top gainer token name" },
-                  { id: "r10", type: "screen", label: "GMGN chart" },
-                  { id: "r11", type: "action", label: "Clicks Buy" }
-                ]
-              ]
-            }
-          ]
+          objectives: ["Clarity", "Continuity", "Honest trust"]
         },
         {
           type: "text",
-          title: "UI Considerations",
-          intro: "Sprout lives inside Telegram—not a custom dashboard. Design meant guiding a trader through memecoin chaos with whatever Telegram allows: Markdown, emoji, links, and inline keyboards.",
+          title: "Designing Inside Telegram's Constraints",
+          intro: "Sprout's alert bot lives inside a chat app—not a custom web dashboard. That meant guiding traders through fast-moving markets using only text formatting, icons, links, and inline chat buttons.",
           content: [
-            "Every card has to work in dark mode, on a phone, at a glance during a live move",
-            "No freeform UI kit—hierarchy, color, and icons do the heavy lifting inside chat constraints",
-            "Visual choices serve recognition under pressure: what happened, why it matters, what to do next"
+            "Every card had to be readable in dark mode, on a phone screen, in two seconds during a live move",
+            "Without custom layouts, text hierarchy, semantic color, and consistent icons had to do all the heavy lifting",
+            "Every visual choice served fast recognition under pressure: what happened, why it matters, and what to tap next"
           ],
           backgroundColor: "dark"
         },
         {
           type: "stakeholder-grid",
-          title: "Telegram Surface Rules",
+          title: "Telegram Card Design Rules",
           tone: "ink",
           items: [
             {
-              title: "Icons reinforce words—never replace them",
-              content: "Pump, Dump, Migration, and Bounce each get a consistent emoji cue plus the full label. Glyphs help scanning; words keep meaning when clients strip emoji or color fails.",
+              title: "Icons support words—never replace them",
+              content: "Each alert stage (Rally, Drop, Listing, Bounce) pairs a consistent icon with a clear text label. Icons speed up scanning; words preserve meaning if a device changes emoji rendering.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Semantic color, not decoration",
-              content: "Green = constructive / continuation. Red = breakdown / risk pressure. Neutral = facts (mcap, volume, thresholds). Risk badges stay informational—never a “safe to buy” green. Link blue is reserved for chart and explorer actions.",
+              title: "Color carries meaning, not decoration",
+              content: "Green signals upward momentum. Red signals drops or risk pressure. Neutral text holds objective facts (market value, volume). Safety checks stay neutral so users never mistake them for a 'guaranteed safe' badge.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "Chain identity in text + badge",
-              content: "Solana, Base, BSC, and Robinhood Chain are named in plain text and tagged with a badge. Color alone was unsafe once multi-chain catchup mixed assets.",
+              title: "Always name the blockchain network",
+              content: "Solana, Base, BSC, and Robinhood are written in plain text next to a badge. Relying on color dots alone became confusing once multi-network summaries mixed assets together.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Fixed card reading order",
-              content: "Same stack every time: event → why it fired → current state → provenance → actions. Traders skim dozens of cards an hour—stable hierarchy beats clever one-offs.",
+              title: "Keep one fixed reading order",
+              content: "Every card follows the same top-to-bottom stack: what happened → why it triggered → live numbers → network → action buttons. Predictability beats clever variations when scanning dozens of alerts an hour.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "Inline actions over command recall",
-              content: "Buy, sell, scan, chart, add/remove, and pause sit beside the evidence. Telegram can’t make a raw CA tappable—so CTAs are buttons, not buried /commands. Destructive actions stay separate.",
+              title: "Tap buttons instead of memorizing commands",
+              content: "Buy, sell, scan, chart, and watchlist controls sit right below the alert text. Because chat apps can't make raw token addresses tappable, key actions live as buttons—with destructive actions separated.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Density within Telegram limits",
-              content: "Short mobile cards: plain-language numbers, clear time windows, meaningful link labels. Expert shorthand (mcap, liq, vol5m) stays scannable without a help panel mid-alert.",
+              title: "Compact mobile density",
+              content: "Cards stay short enough to read without scrolling, using clear time windows (5m, 1h), plain dollar figures, and direct chart links instead of walls of stats.",
               bgColor: "light",
               textColor: "black"
             }
@@ -1220,53 +877,53 @@ export const ProjectDetail = () => {
         },
         {
           type: "text",
-          title: "Command & Settings Evolution",
-          intro: "Early Sprout grew like most bots: every feature earned its own slash command or settings page. Fast for trenchers—until the menu mapped implementation history instead of trader jobs.",
+          title: "Simplifying Commands & Settings",
+          intro: "Early on, the bot grew like most developer tools: every new feature got its own slash command. That worked for early power users—until the menu reflected engineering history instead of user goals.",
           content: [
-            "Later we curated the BotFather menu and regrouped commands around tasks",
-            "Aliases stayed so existing muscle memory didn’t break overnight",
-            "Goal: fewer doors in, clearer jobs out—without slowing power users"
+            "We trimmed the main menu and regrouped settings around real trader tasks",
+            "Old shortcuts still work behind the scenes so longtime users never lose muscle memory",
+            "Result: fewer doors in, clearer workflows out, and zero slowdown for power users"
           ],
           backgroundColor: "dark"
         },
         {
           type: "stakeholder-grid",
-          title: "From Feature Sprawl to Job Groups",
+          title: "From Command Sprawl to Clear Task Groups",
           tone: "ink",
           items: [
             {
               title: "Where we started",
-              content: "A flat forest of /setpct, /setpumpvol, /setdrop, /setbounce, /setmcap… plus separate alert, discovery, autobuy, and autosell settings. New capability usually meant a new command.",
+              content: "A long flat list of separate threshold commands (/setpct, /setdrop, /setbounce, /setmcap…) alongside scattered alert, discovery, and auto-trade menus.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "What that cost users",
-              content: "Discoverability hung on /start and menu quality. Similar knobs were hard to tell apart. Thresholds interacted in ways experts could name but not always predict. Legacy aliases left conceptual residue.",
+              title: "How that hurt users",
+              content: "Newer traders couldn't tell similar settings apart, rules interacted in unexpected ways, and finding the right option depended on memorizing command names.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "How we consolidated",
-              content: "Curated the visible menu, scoped admin aside, unified scan/add/watchlist, and folded /set* sprawl into grouped /settings lanes—alert, discovery, automation—fewer entry points, same power.",
+              title: "How we reorganized",
+              content: "Curated the visible menu, separated admin tools, merged scan/watchlist flows, and folded scattered threshold commands into clean grouped /settings categories.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Grouped by user job",
-              content: "Orient → Inspect & watchlist → Catchup & performance → Alert config → Trading & positions → Wallet/deployer intel. Reports follow the same map so retrieval matches how traders think.",
+              title: "Organized around user jobs",
+              content: "Get oriented → Inspect & watch tokens → Catch up & review results → Configure alerts → Trade & track holdings. Every report follows the same mental map.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "What we kept on purpose",
-              content: "Legacy aliases stay for trenchers who already type the old names. Consolidation is progressive disclosure—not slower experts. Inline card buttons still cover the highest-frequency moves.",
+              title: "Respecting power-user habits",
+              content: "Keeping older shortcuts active turned cleanup into progressive disclosure rather than a breaking change—while inline card buttons still handle the most frequent taps.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Still next",
-              content: "Push further toward strategy presets (Sniper / Swing / Conservative) once soak data defines defensible defaults. Until then, advanced knobs stay behind the grouped surfaces—not first-class menu noise.",
+              title: "Next step: simple presets",
+              content: "Move toward one-tap style presets (Fast / Swing / Conservative) backed by real test data, keeping fine-grained knobs neatly tucked inside grouped menus.",
               bgColor: "light",
               textColor: "black"
             }
@@ -1274,196 +931,184 @@ export const ProjectDetail = () => {
         },
         {
           type: "ab-testing-grid",
-          title: "Pain Point: Missing Bounce Between Dump and Reclaim",
+          title: "Pain Point: Missing Bounce Between a Drop and Full Recovery",
           tests: [
             {
               image: "/images/projects/crypto-alert-system/sagawa-dump.png",
-              caption: "1:20 PM — Dump from High near $23k. Session high reset for reclaim."
+              caption: "1:20 PM — Sharp drop alert near $23K total market value."
             },
             {
               image: "/images/projects/crypto-alert-system/sagawa-reclaim.png",
-              caption: "1:41 PM — Pump reclaim near $93.5k. Expected Bounce between them never arrived."
+              caption: "1:41 PM — Recovery alert near $93.5K. The expected Bounce alert in between never fired."
             }
           ]
         },
         {
           type: "text",
-          title: "What the Gap Taught Us",
-          content: "Logs showed a qualifying rebound by 1:22 PM. The UX failure was operational: a stale pre-dump pump claim blocked the reclaim path, a 15-minute base model rejected a fast V recovery, and Pump evaluation ran before Bounce. For Sam, the sequence felt broken. For Alex, it became a regression fixture. Design lesson: different reversal shapes need different confirmation semantics.",
+          title: "What That Missed Alert Taught Us",
+          content: "Logs showed the price had already started rebounding at 1:22 PM, but backend timing rules blocked the Bounce alert: a 15-minute floor timer rejected a rapid V-shaped recovery, and rally checks ran before bounce checks. For traders, the story felt broken—and this exact gap later inspired building Bottom Watch as a dedicated rebound radar.",
           backgroundColor: "dark"
         },
         {
           type: "ab-testing-grid",
-          title: "Pain Point: Incomplete Lifecycle Coverage",
+          title: "Pain Point: Incomplete Alert Sequences",
           tests: [
             {
               image: "/images/projects/crypto-alert-system/soldiers-seed.png",
-              caption: "2:00 AM — SOLdiers Pump seed card with baseline and volume context."
+              caption: "2:00 AM — Early rally alert with starting market value and volume."
             },
             {
               image: "/images/projects/crypto-alert-system/soldiers-dump.png",
-              caption: "4:20 PM — Later Dump from High. Accuracy scoring found no Bounce in the sequence."
+              caption: "4:20 PM — Later sharp drop alert. Accuracy checks confirmed the rebound in between was missed."
             }
           ]
         },
         {
           type: "text-image",
-          title: "Chart Context for the Same Token",
-          content: "Telegram cards alone cannot prove sequence fidelity. Pairing alert evidence with chart context made missing transitions visible during incident review and became a standard investigation pattern for the Trencher persona.",
+          title: "Comparing Alerts Against the Real Price Chart",
+          content: "Chat cards alone can't prove whether an alert sequence matched reality. Reviewing Telegram alerts side-by-side with the actual price chart made missing moments immediately obvious and became our standard QA habit.",
           image: "/images/projects/crypto-alert-system/soldiers-chart.png",
           imagePosition: "full"
         },
         {
           type: "ab-testing-grid",
-          title: "Pain Point: Stale “Current” Market Cap",
+          title: "Pain Point: Outdated “Current” Price Quotes",
           tests: [
             {
               image: "/images/projects/crypto-alert-system/tjr-stale-seed.png",
-              caption: "2:49 PM — Seed card presents $62,092 as current mcap."
+              caption: "2:49 PM — Alert card shows $62,092 as the current market value."
             },
             {
               image: "/images/projects/crypto-alert-system/tjr-chart-collapse.png",
-              caption: "Live 1s chart: run toward ~$92.45K then collapse toward ~$7.46K. Freshness is part of the interface."
+              caption: "Live 1-second chart: surged to ~$92.45K then crashed to ~$7.46K. Price freshness is part of the UX."
             }
           ]
         },
         {
           type: "info-block",
-          title: "Reliability is UX",
+          title: "Reliability Is Part of the User Experience",
           content: [
-            "A detection that never reaches Telegram did not happen for the user",
-            "Queue delay can turn an actionable alert into a late anecdote",
-            "Mathematically consistent card copy can still mislead when the quote is stale",
-            "Silent failure looks identical to “no qualifying market event”",
-            "Watchlist capacity, state persistence, and data freshness belong in the design critique"
+            "An alert that never reaches the user's phone effectively never happened",
+            "Even a brief delivery delay turns an actionable opportunity into old news",
+            "Cleanly written card copy still misleads users if the price quote behind it is stale",
+            "A silent system failure looks identical to 'nothing is happening in the market'",
+            "Queue speed, data freshness, and clear offline states belong in every design review"
           ]
         },
         {
           type: "text-image",
-          title: "Pain Point: Multi-Chain Risk Ambiguity",
-          content: "Expanding beyond Solana exposed incomplete enrichment. Robinhood scans could show revoked mint/freeze flags while holders, top-10 concentration, and honeypot status remained N/A or Unknown. For Jordan, missing fields can look like safety. Solution direction: show provenance, chain identity, and explicit uncertainty—never imply a security guarantee.",
+          title: "Pain Point: Incomplete Safety Data Across Networks",
+          content: "Expanding beyond Solana revealed uneven risk data: on newer networks, a scan might show basic contract permissions passed while holder counts and scam checks ('honeypot' tests checking whether buyers can actually sell) still showed 'Unknown.' For newer traders, missing fields can look like a green light—so we made unknown fields explicit and never implied a safety guarantee.",
           image: "/images/projects/crypto-alert-system/robinhood-scan-gaps.png",
           imagePosition: "full"
         },
         {
           type: "ab-testing-grid",
-          title: "Solution Pattern: Alert + Later Chart Outcome",
+          title: "Solution Pattern: Pairing Alerts With Timed Outcome Checks",
           tests: [
             {
               image: "/images/projects/crypto-alert-system/toly-seed.png",
-              caption: "11:50 PM — TOLY Pump seed with baseline, current mcap, and chart link."
+              caption: "11:50 PM — Early rally alert with starting value, live market value, and chart link."
             },
             {
               image: "/images/projects/crypto-alert-system/toly-chart.png",
-              caption: "Later chart context near ~$236K. One favorable example cannot prove quality—so +15m/+1h follow-ups were added."
+              caption: "Later chart near ~$236K. One winning example doesn't prove reliability—so we added automatic 15-minute and 1-hour outcome checks."
             }
           ]
         },
         {
           type: "mvp-dark",
-          title: "Design Decisions From Feedback",
+          title: "Key Design Changes Driven by Feedback",
           tone: "ink",
           features: [
-            "Renamed Reversal → Bounce to match chart language",
-            "Consolidated Strong Entry / Dip Reclaim into Pump tags",
-            "Catchup — summary report that helps traders see what they missed while away",
-            "Win rate — shows whether alerts are landing often enough to make the product worth using",
-            "Accuracy — show when the bot got the sequence right or wrong",
-            "Paper PnL — check if following alerts would have made money",
-            "Turned real misses into test cases before adding new alert types"
+            "Renamed 'Reversal' → 'Bounce' to match everyday trader language",
+            "Grouped multiple entry sub-labels under one clear Rally ('Pump') family",
+            "Catchup — quick digest showing what happened while the trader was away",
+            "Win Rate — honest readout of how often alerts moved up after 15m and 1h",
+            "Accuracy — transparent score showing where alert sequences succeeded or missed",
+            "Simulated Profit/Loss — practice-trading ledger testing if alerts actually make money",
+            "Turned every real miss into an automated test case before shipping new features"
           ],
-          objectives: ["Language", "Continuity", "Evidence"]
+          objectives: ["Plain language", "Continuity", "Honest evidence"]
         },
         {
           type: "text",
           title: "Review Surfaces: Catchup & Win Rate",
-          intro: "Alert cards answer “what just happened.” Review surfaces answer “what did I miss?” and “are these alerts actually helping me?”—the jobs that sit after the live feed.",
+          intro: "Live alert cards answer 'what just happened?' Review screens answer 'what did I miss?' and 'are these alerts actually working?'—the essential jobs after the live feed.",
           content: [
-            "Catchup reconstructs recent lifecycle activity when a trader steps away, switches chains, or wakes up to a noisy session",
-            "Win-rate reporting shows whether entry-style alerts tended to resolve favorably inside defined follow-up windows",
-            "Both had to speak trader language—time windows, mcap context, plain outcomes—not internal scoring jargon",
-            "Together they complete the mental model’s Review beat before paper PnL and accuracy deep-dives"
+            "Catchup reconstructs recent market moves when a trader steps away, switches networks, or opens the app after a busy session",
+            "Win-rate reporting tracks whether buy-style alerts tended to rise within fixed follow-up windows",
+            "Both surfaces use plain time windows and dollar values instead of opaque internal scores",
+            "Keeping review simple builds honest confidence before diving into simulated profit/loss reports"
           ],
           backgroundColor: "dark"
         },
         {
           type: "stakeholder-grid",
-          title: "Designing the Review Job",
+          title: "Designing Honest Review Screens",
           tone: "ink",
           items: [
             {
-              title: "Catchup — reconstruct the session",
-              content: "Traders cannot live in Telegram all day. Catchup surfaces recent Discovery, Migration, Pump, Dump, Bounce, and Reclaim activity so Alex can audit misses and Sam can resume without scrolling a raw chat history. Multi-chain made chain identity mandatory—otherwise a mixed catchup list reads as one market.",
+              title: "Catchup — rebuild the story fast",
+              content: "Nobody can stare at chat all day. Catchup summarizes recent listings, rallies, drops, and bounces so users can scan a session in seconds instead of scrolling hundreds of messages—with every network clearly labeled.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Win rate — define the question",
-              content: "Sam’s pain was unclear win-rate language: a percentage without a window is marketing, not decision support. The surface states what counted as an entry alert, which horizon it was scored against (+15m / +1h), and that the number is an early-soak snapshot—not realized user PnL.",
+              title: "Win rate — always show the timeframe",
+              content: "A raw percentage without a time window feels like marketing hype. Our report clearly states which alerts counted, the exact check-in windows (+15m and +1h), and that it reflects early test data rather than guaranteed profits.",
               bgColor: "light",
               textColor: "black"
             },
             {
-              title: "Copy is the interface",
-              content: "Inside Telegram, review UX is mostly wording and hierarchy. Labels name the job (“catchup,” “win rate”), numbers carry units and time bounds, and green/red stay semantic. Jargon-free outcomes reduced the recall burden that dense command sprawl had already created.",
+              title: "Words are the interface",
+              content: "Inside Telegram, good UX is mostly clear copy and visual order. Plain labels ('Catchup', 'Win Rate'), clear units, and consistent green/red cues reduced mental load dramatically.",
               bgColor: "white",
               textColor: "black"
             },
             {
-              title: "Separate from paper PnL",
-              content: "Win rate answers “did alerts resolve up?” Paper trading answers “would following them have made money?” Keeping those surfaces distinct stopped a green win-rate from being read as a profitability claim—and set up the next validation beat.",
+              title: "Keep Win Rate separate from Profit/Loss",
+              content: "Win Rate asks 'did the price go up after the alert?' Simulated trading asks 'would following it have actually made money?' Separating the two stopped optimistic stats from being misread as profit promises.",
               bgColor: "light",
               textColor: "black"
             }
           ]
         },
         {
-          type: "text-image",
-          title: "Validation: Paper Trading Exposed Value Gaps",
-          content: "Alert salience is not the same as investment value. A paper-trading soak recorded 148 closed trades, a 14.2% win rate, and −$2,237 simulated PnL. Seed and first-dip strategies caused most damage, pushing the product toward continuation confirmation, tighter gates, and a pause on weak seed entries.",
-          image: "/images/projects/crypto-alert-system/paper-trades-pnl.png",
-          imagePosition: "full"
+          type: "sprout-paper-validation",
+          title: "Validation: Simulated Trading Exposed Early Weaknesses",
+          content: "An attention-grabbing alert isn't automatically a profitable trade. An early simulated-trading test ran 148 practice trades and logged a 14.2% win rate with −$2,237 in simulated loss. Early speculative entries caused most of the losses—pushing us to pause weak early signals and build stricter chart confirmation and safety rails into Trading Agent."
         },
         {
           type: "text",
-          title: "Honest Accuracy Snapshot",
-          content: "July 17, 2026 · 72-hour window · 1,315 events. Lifecycle cases scored: 74 → 4 hits, 3 late, 67 misses → 7.4% fidelity vs an 80% target. Entry alerts: 45.2% up at +15m (avg −2.1%) and 39.6% up at +1h (avg −8.8%). These are early-soak snapshots, not permanent performance claims and not realized user PnL.",
+          title: "Honest Early Accuracy Snapshot",
+          content: "July 17, 2026 · 72-hour test window · 1,315 alerts analyzed. Full price-sequence accuracy: 74 cases scored → 4 hits, 3 late, 67 misses (7.4% vs. an 80% target). Buy-style alerts: 45.2% higher after 15 minutes (avg −2.1%) and 39.6% higher after 1 hour (avg −8.8%). Sharing these early, unvarnished numbers guided every reliability upgrade that followed.",
           backgroundColor: "dark"
         },
         {
           type: "stakeholder-grid",
-          title: "What Worked / What Did Not",
+          title: "What Worked / What Needed Work",
           tone: "ink",
           items: [
-            { title: "Fast expert workflow", content: "Telegram cards connect evidence, chart link, and next actions in one place.", bgColor: "white", textColor: "black" },
-            { title: "Clearer language", content: "Bounce, Pump tags, and plain-English win-rate copy reduced jargon load.", bgColor: "light", textColor: "black" },
-            { title: "Observable failures", content: "Decision logs, replay fixtures, and accuracy reporting made silence inspectable.", bgColor: "white", textColor: "black" },
-            { title: "Lifecycle fidelity gap", content: "Conceptual Dump → Bounce → Reclaim was clear; delivery often was not.", bgColor: "light", textColor: "black" },
-            { title: "Entry quality risk", content: "Alerts could attract attention without positive short-term outcome.", bgColor: "white", textColor: "black" },
-            { title: "Complexity debt", content: "Dense commands/settings and two-bot context create high recall burden.", bgColor: "light", textColor: "black" }
+            { title: "Fast power-user workflow", content: "Chat cards connected live numbers, chart links, and next actions in one glance.", bgColor: "white", textColor: "black" },
+            { title: "Clearer everyday labels", content: "Renaming jargon to Bounce, Rally, and timed Win Rate made cards easier to understand.", bgColor: "light", textColor: "black" },
+            { title: "Inspectable failures", content: "Decision logs, replay tests, and accuracy reports turned silent bugs into fixable issues.", bgColor: "white", textColor: "black" },
+            { title: "Missed alert sequences", content: "The Drop → Bounce → Recovery story made sense on paper, but delivery gaps broke it in practice.", bgColor: "light", textColor: "black" },
+            { title: "Early signal quality", content: "Alerts could feel exciting without producing consistent short-term gains.", bgColor: "white", textColor: "black" },
+            { title: "Menu complexity", content: "Too many settings and switching across bots created heavy memory overhead.", bgColor: "light", textColor: "black" }
           ]
         },
         {
           type: "user-testing-aig",
-          title: "Evidence Integrity",
-          tool: "4 trader interviews + Claude chats + Cursor screenshots + ops logs/reports",
-          participants: "4 discovery interviewees · 1 primary expert operator · approved Telegram users",
+          title: "Research & Evidence Transparency",
+          tool: "4 trader interviews + design logs + live incident screenshots + accuracy reports",
+          participants: "4 discovery interviewees · 1 primary power-user operator · early Telegram beta users",
           findings: [
-            "Discovery interviews focused on monitoring pain points and desired bot help for optimal buying opportunities",
-            "Moderated multi-user usability testing of the live bot is planned, not completed",
-            "Screenshots illustrate live experience; some retain public token names for incident clarity",
-            "Metrics are dated snapshots and should not be read as guaranteed performance",
-            "Paper trading is simulated and used to pressure-test alert value"
-          ]
-        },
-        {
-          type: "conclusion",
-          title: "Reflection & Next Phase",
-          points: [
-            "The bot is Phase one with two destinations: a paid product traders will pay for, and training infrastructure for a fully autonomous AI trading agent.",
-            "Both paths require the same foundation—earning trust when silence, delay, or a wrong label can change a financial decision and poison the signal that comes next.",
-            "Personas clarified conflicting needs: Alex wants auditability, Sam wants actionable continuity, Jordan needs safer defaults and explicit uncertainty.",
-            "Next: harden reliability through heavy-session soaks, validate comprehension with moderated sessions, prove honest outcomes—then package for paid rollout while using the living bot to train autonomy."
+            "Discovery interviews focused on monitoring frustrations and how automation could surface better buying moments",
+            "Formal moderated usability sessions across a larger user group remain planned for the next phase",
+            "Screenshots reflect real live sessions, preserving public token names where needed to explain real bugs",
+            "Accuracy figures are dated test snapshots—never presented as guaranteed financial returns",
+            "Simulated ('paper') trading was used strictly to pressure-test whether alerts delivered real value"
           ]
         }
       ]
@@ -1967,9 +1612,43 @@ export const ProjectDetail = () => {
                       ))}
                     </ul>
                   )}
-                  <div className="wireframe-images">
+                  <div className="wireframe-images mc-wf-compare-grid">
                     {set.images && set.images.map((img, imgIdx) => (
-                      <img key={imgIdx} src={img.src} alt={img.alt} className="wireframe-image" />
+                      <div key={imgIdx} className="mc-wf-browser-frame">
+                        <div className="mc-wf-browser-bar">
+                          <span className="mc-wf-badge">{img.label || img.alt}</span>
+                          <button
+                            type="button"
+                            className="mc-wf-zoom-btn"
+                            onClick={() =>
+                              setLightbox(
+                                img.wfId
+                                  ? { wfId: img.wfId, caption: `${set.name} — ${img.alt}` }
+                                  : { src: img.src, caption: `${set.name} — ${img.alt}` }
+                              )
+                            }
+                          >
+                            Zoom ⤢
+                          </button>
+                        </div>
+                        <div
+                          className={`mc-wf-scroll-body ${img.wfId ? "is-vector-wf" : ""}`}
+                          onClick={() =>
+                            setLightbox(
+                              img.wfId
+                                ? { wfId: img.wfId, caption: `${set.name} — ${img.alt}` }
+                                : { src: img.src, caption: `${set.name} — ${img.alt}` }
+                            )
+                          }
+                          title="Click to zoom"
+                        >
+                          {img.wfId ? (
+                            <RelSciWireframeRenderer wfId={img.wfId} />
+                          ) : (
+                            <img src={img.src} alt={img.alt} className="mc-wf-crisp-img" loading="lazy" />
+                          )}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -1979,43 +1658,166 @@ export const ProjectDetail = () => {
         );
       case "user-testing-dark":
         return (
-          <div key={index} className="project-section user-testing-dark-section">
+          <div key={index} className="project-section user-testing-dark-section mc-ut-compact">
             <div className="section-content">
-              <h2 className="section-title">{section.title}</h2>
-              {section.subjects && <div className="user-testing-subjects">Subjects : {section.subjects}</div>}
-              {section.verticals && (
-                <div className="user-testing-section">
-                  <h3 className="user-testing-subtitle"><strong>Verticals</strong></h3>
-                  <ul className="user-testing-list">
-                    {section.verticals.map((vertical, idx) => (
-                      <li key={idx}><strong>{vertical.name}</strong> : {vertical.count}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {section.tasks && (
-                <div className="user-testing-section">
-                  <h3 className="user-testing-subtitle"><strong>Tasks</strong></h3>
-                  <ul className="user-testing-list">
-                    {section.tasks.map((task, idx) => (
-                      <li key={idx}><strong>{task}</strong></li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {section.comprehension && (
-                <div className="user-testing-section">
-                  <h3 className="user-testing-subtitle"><strong>Comprehension</strong></h3>
-                  <ul className="user-testing-list">
-                    {section.comprehension.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <div className="mc-ut-head">
+                <h2 className="section-title" style={{ margin: 0 }}>{section.title}</h2>
+                {section.subjects && (
+                  <span className="mc-ut-subjects-pill">{section.subjects} Subjects</span>
+                )}
+              </div>
+              <div className="mc-ut-grid">
+                {section.verticals && (
+                  <div className="mc-ut-card">
+                    <h3 className="mc-ut-card-title">Verticals</h3>
+                    <div className="mc-ut-vertical-chips">
+                      {section.verticals.map((vertical, idx) => (
+                        <span key={idx} className="mc-ut-chip">
+                          {vertical.name} <strong>{vertical.count}</strong>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {section.tasks && (
+                  <div className="mc-ut-card">
+                    <h3 className="mc-ut-card-title">Tasks</h3>
+                    <ul className="mc-ut-list">
+                      {section.tasks.map((task, idx) => (
+                        <li key={idx}>{task}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {section.comprehension && (
+                  <div className="mc-ut-card">
+                    <h3 className="mc-ut-card-title">Comprehension</h3>
+                    <ul className="mc-ut-list is-muted">
+                      {section.comprehension.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         );
+      case "audiyo-elijah-spotlight":
+        return <AudiyoElijahSpotlight key={index} onZoom={setLightbox} />;
+      case "audiyo-comp-matrices":
+        return <AudiyoCompMatrices key={index} onZoom={setLightbox} />;
+      case "audiyo-user-acquisition":
+        return <AudiyoUserAcquisition key={index} />;
+      case "audiyo-elijah-storyboard":
+        return <AudiyoElijahStoryboard key={index} onZoom={setLightbox} />;
+      case "audiyo-prioritization":
+        return <AudiyoPrioritization key={index} />;
+      case "audiyo-screen-architecture":
+        return <AudiyoScreenArchitecture key={index} />;
+      case "audiyo-wireframe-showcase":
+        return <AudiyoWireframeShowcase key={index} onZoom={setLightbox} />;
+      case "aig-competitive-analysis":
+        return <AigCompetitiveAnalysis key={index} onZoom={setLightbox} />;
+      case "aig-autopay-research":
+        return <AigAutoPayResearch key={index} onZoom={setLightbox} />;
+      case "aig-user-flows":
+        return <AigUserFlows key={index} onZoom={setLightbox} />;
+      case "sprout-paper-validation": {
+        const closedTrades = [
+          { token: "SOLdiers Kintara", pnl: "+$337.11", mcap: "$236K", reason: "Take Profit", win: true },
+          { token: "Base_coin (50%)", pnl: "+$25.41", mcap: "$1.5M", reason: "Partial TP", win: true },
+          { token: "Bullgle", pnl: "−$92.91", mcap: "$2.2K", reason: "Stop Loss", win: false },
+          { token: "BULLCYCLE", pnl: "−$96.94", mcap: "$1.6K", reason: "Stop Loss", win: false },
+          { token: "Yank", pnl: "−$55.69", mcap: "$8.0K", reason: "Stop Loss", win: false },
+          { token: "kryptonite", pnl: "−$54.04", mcap: "$5.7K", reason: "Stop Loss", win: false },
+          { token: "Mayuree", pnl: "−$47.94", mcap: "$24K", reason: "Stop Loss", win: false },
+          { token: "Cucurella Cat", pnl: "−$44.98", mcap: "$13K", reason: "Stop Loss", win: false },
+          { token: "poohcoin", pnl: "−$43.12", mcap: "$11K", reason: "Stop Loss", win: false },
+          { token: "Him", pnl: "−$42.24", mcap: "$12K", reason: "Stop Loss", win: false },
+        ];
+        return (
+          <div key={index} className="project-section mc-paper-val-section">
+            <div className="section-content">
+              <div className="mc-paper-val-grid">
+                <div className="mc-paper-val-copy">
+                  <span className="mc-section-eyebrow">
+                    Phase 01 · Simulated Trading Audit
+                  </span>
+                  <h2 className="section-title" style={{ marginBottom: "0.75rem" }}>
+                    {section.title}
+                  </h2>
+                  <p className="mc-suite-lead" style={{ marginBottom: "1.35rem" }}>
+                    {section.content}
+                  </p>
+                  <div className="mc-paper-stats">
+                    <div className="mc-paper-stat">
+                      <strong>148</strong>
+                      <span>Practice Trades</span>
+                    </div>
+                    <div className="mc-paper-stat is-warn">
+                      <strong>14.2%</strong>
+                      <span>Win Rate</span>
+                    </div>
+                    <div className="mc-paper-stat is-loss">
+                      <strong>−$2,237</strong>
+                      <span>Simulated P/L</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mc-paper-ledger">
+                  <div className="mc-paper-ledger-bar">
+                    <span>Closed Trades Sample · Paper Ledger</span>
+                    <span className="mc-paper-pill">SIMULATED</span>
+                  </div>
+                  <div className="mc-paper-table-wrap">
+                    <table className="mc-paper-table">
+                      <thead>
+                        <tr>
+                          <th>Token</th>
+                          <th>P/L</th>
+                          <th>Exit Value</th>
+                          <th>Exit Reason</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {closedTrades.map((row) => (
+                          <tr key={row.token}>
+                            <td className="mc-paper-token">
+                              <i className={`mc-paper-dot ${row.win ? "is-win" : "is-loss"}`} />
+                              {row.token}
+                            </td>
+                            <td className={`mc-paper-pnl ${row.win ? "is-win" : "is-loss"}`}>
+                              {row.pnl}
+                            </td>
+                            <td>{row.mcap}</td>
+                            <td>
+                              <span className={`mc-paper-reason ${row.win ? "is-win" : "is-loss"}`}>
+                                {row.reason}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+      case "radar-print-flow":
+        return <RadarPrintFlow key={index} onZoom={setLightbox} />;
+      case "relsci-sitemap":
+        return <RelSciSitemap key={index} onZoom={setLightbox} />;
+      case "relsci-conversion-flow":
+        return <RelSciConversionFlow key={index} onZoom={setLightbox} />;
+      case "relsci-ab-testing":
+        return <RelSciAbTesting key={index} onZoom={setLightbox} />;
+      case "relsci-style-guide":
+        return <RelSciStyleGuide key={index} />;
       case "ab-testing-grid":
         return (
           <div key={index} className="project-section ab-testing-grid-section">
@@ -2139,15 +1941,27 @@ export const ProjectDetail = () => {
       <PortfolioNav />
       <section className="project-detail">
         <div className="project-detail-container">
+          <div className="mc-case-meta-row">
+            <button
+              type="button"
+              className="mc-case-back-btn"
+              onClick={() => {
+                navigate("/");
+                window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+              }}
+            >
+              ← Back to All Work
+            </button>
+            <span className="project-category" style={{ color: project.color }}>
+              {project.category}
+            </span>
+          </div>
           <div className="project-header">
             {project.logo && (
               <div className="project-logo-wrapper">
                 <img src={project.logo} alt={project.title} className="project-logo" />
               </div>
             )}
-            <span className="project-category" style={{ color: project.color }}>
-              {project.category}
-            </span>
             <h1 className="project-title">{project.title}</h1>
             {project.productLine && (
               <p className="project-product-line" style={{ color: project.color }}>
@@ -2158,8 +1972,10 @@ export const ProjectDetail = () => {
           </div>
 
           {projectSlug === "crypto-alert-system" ? (
-            <div className="project-hero-image-wrapper crypto-alert-hero-wrap">
-              {showIsoHero ? (
+            <div className={`project-hero-image-wrapper ${forcedHero ? "crypto-alert-hero-wrap" : "mc-suite-hero-wrap"}`}>
+              {!forcedHero ? (
+                <SproutSuiteHero />
+              ) : showIsoHero ? (
                 <img
                   src="/images/hero/crypto-alert-hero-iso.png"
                   alt="Floating isometric composite of crypto alert cards over a trading chart"
@@ -2266,10 +2082,63 @@ export const ProjectDetail = () => {
             )}
           </div>
 
-          {project.sections && project.sections.length > 0 && (
-            <div className="project-sections">
-              <h2 className="process-heading">Design Process</h2>
-              {project.sections.map((section, index) => renderSection(section, index))}
+          {projectSlug === "crypto-alert-system" ? (
+            <SproutSuiteStudy
+              phase1Evidence={
+                project.sections && project.sections.length > 0 ? (
+                  <div className="project-sections" style={{ marginTop: "1.5rem" }}>
+                    {project.sections.map((section, index) =>
+                      renderSection(section, index)
+                    )}
+                  </div>
+                ) : null
+              }
+            />
+          ) : (
+            <>
+              <CaseStudyHighlights projectSlug={projectSlug} />
+              {project.sections && project.sections.length > 0 && (
+                <div className="project-sections">
+                  <h2 className="process-heading">Design Process &amp; Artifacts</h2>
+                  {project.sections.map((section, index) =>
+                    renderSection(section, index)
+                  )}
+                </div>
+              )}
+            </>
+          )}
+
+          <CaseStudyBottomNav currentSlug={projectSlug} />
+          {lightbox && (
+            <div
+              className="mc-lightbox-backdrop"
+              onClick={() => setLightbox(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightbox.caption || "Zoomed artifact"}
+            >
+              <div className="mc-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+                <div className="mc-lightbox-bar">
+                  <span>{lightbox.caption}</span>
+                  <button
+                    type="button"
+                    className="mc-lightbox-close"
+                    onClick={() => setLightbox(null)}
+                    aria-label="Close zoom view"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className="mc-lightbox-scroll">
+                  {lightbox.wfId ? (
+                    <div className="mc-lightbox-wf-wrap">
+                      <RelSciWireframeRenderer wfId={lightbox.wfId} />
+                    </div>
+                  ) : (
+                    <img src={lightbox.src} alt={lightbox.caption || ""} className="mc-lightbox-img" />
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>

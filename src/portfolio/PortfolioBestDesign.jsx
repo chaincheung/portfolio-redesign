@@ -13,7 +13,7 @@ export const PortfolioBestDesign = () => {
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     if (sectionRef.current) {
@@ -26,19 +26,28 @@ export const PortfolioBestDesign = () => {
   }, []);
 
   return (
-    <section id="best-design" className="portfolio-best-design" ref={sectionRef} style={{ backgroundImage: 'url(/images/backgrounds/best-design.jpg)' }}>
-      <div className="best-design-overlay"></div>
-      <div className="best-design-container">
-        <div className={`section-header ${isVisible ? "visible" : ""}`}>
-          <h2 className="section-title">My Best Design.</h2>
-        </div>
-        <div className={`best-design-content ${isVisible ? "visible" : ""}`}>
+    <section
+      id="best-design"
+      className={`mc-best-design ${isVisible ? "visible" : ""}`}
+      ref={sectionRef}
+    >
+      <div className="mc-container">
+        <div className="mc-best-design-card">
+          <div className="mc-best-design-copy">
+            <span className="mc-section-eyebrow">Personal Note</span>
+            <h2 className="mc-section-heading">My Best Design.</h2>
+            <div className="mc-coral-rule" aria-hidden="true"></div>
+          </div>
+          <div className="mc-best-design-frame">
+            <img
+              src="/images/backgrounds/best-design.jpg"
+              alt="My Best Design"
+              className="mc-best-design-img"
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 };
-
-
-
-
