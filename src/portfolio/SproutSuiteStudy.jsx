@@ -501,7 +501,7 @@ const ProductMockup = ({ id }) => {
         <div className="mc-real-shot-scroll">
           <img
             src="/images/projects/crypto-alert-system/bottom-watch-live.png"
-            alt="Bottom Watch live rebound radar showing peak-to-floor progress bars, quality filters, liquidity, and rebound alert controls"
+            alt="Bottom Watch live rebound radar labelled Solana only, showing peak-to-floor progress bars, quality filters, liquidity, and armed bounce and low-held alert controls"
             className="mc-real-shot-img"
             loading="lazy"
           />
@@ -926,11 +926,30 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
             </figcaption>
           </figure>
 
+          <figure className="mc-gallery-card">
+            <div className="mc-gallery-img-wrap">
+              <img
+                src="/images/projects/crypto-alert-system/bottom-watch-filters.png"
+                alt="Bottom Watch on a narrow window with the Filters popup open: tap chips for liquidity, peak value, token age, bounce alert, and low-held alert, above removable filter pills"
+                className="mc-gallery-img"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mc-gallery-caption">
+              <span className="mc-gallery-tag">BOTTOM WATCH · FILTERS POPUP</span>
+              <p>
+                On narrow side-docked windows, five dropdowns collapse into one
+                Filters button. Active settings stay visible as removable pills,
+                and every option is a single tap — alerts grouped last.
+              </p>
+            </figcaption>
+          </figure>
+
           <figure className="mc-gallery-card mc-gallery-card-wide">
             <div className="mc-gallery-img-wrap mc-gallery-img-wrap-wide">
               <img
                 src="/images/projects/crypto-alert-system/bottom-watch-live.png"
-                alt="Bottom Watch live rebound radar with filter controls, hidden scam count, and peak-to-floor progress bars"
+                alt="Bottom Watch live rebound radar labelled Solana only, with sort, liquidity, peak, and age filters, armed bounce and low-held alerts, and peak-to-floor progress bars"
                 className="mc-gallery-img"
                 loading="lazy"
               />
@@ -939,8 +958,9 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               <span className="mc-gallery-tag">BOTTOM WATCH · REBOUND RADAR</span>
               <p>
                 Quality-filtered list of tokens recovering from major drops —
-                showing how many suspicious tokens were hidden, bold white floor
-                values, pool liquidity, visual recovery bars, and custom alerts.
+                hidden scam count, bold white floor values, pool liquidity,
+                visual recovery bars, and two armed alerts: a bounce off the
+                floor and a floor that has held for 10 minutes.
               </p>
             </figcaption>
           </figure>
