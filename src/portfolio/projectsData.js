@@ -2,7 +2,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     num: "01",
     slug: "crypto-alert-system",
-    title: "Sprout",
+    title: "MansAI",
     subtitle: "5-product trading suite: Telegram Alerts, AI Agent, Zero-Fee Bot, Market Pulse & Bottom Watch",
     category: "Product Suite",
     tag: "AI / Trading Suite",

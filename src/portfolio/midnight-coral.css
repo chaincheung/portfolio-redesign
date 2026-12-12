@@ -1930,7 +1930,7 @@
   color: var(--mc-muted, #9CA6C2);
 }
 
-/* Trench Pulse Mockup */
+/* MansAI Mockup */
 .mc-pulse-chains {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2859,7 +2859,7 @@
   line-height: 1.15;
 }
 
-/* TrenchPulse mini widget */
+/* MansAI mini widget */
 .ssh-tp-body {
   display: flex;
   align-items: flex-end;
@@ -7873,3 +7873,8 @@
     align-items: flex-start;
   }
 }
+
+/* MansAI profile picture (app icon) */
+.mc-suite-tab-icon { width: 18px; height: 18px; border-radius: 5px; object-fit: cover; vertical-align: -4px; margin-right: 6px; }
+.mc-real-shot-icon { width: 16px; height: 16px; border-radius: 4px; object-fit: cover; flex: none; }
+.ssh-node-icon { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; vertical-align: -4px; margin-right: 6px; }

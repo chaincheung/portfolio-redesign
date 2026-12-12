@@ -11,7 +11,7 @@ const SUITE_PERSONAS = [
       "Tracks dozens of fast-moving tokens across multiple networks, customizes alert rules, and audits every missed signal using charts and logs. Values speed, transparency, and settings that never silently change.",
     pain:
       "Supposedly filtered junk still triggering alerts, missed early breakouts, 1% platform trading fees, and balances that lag after a trade.",
-    surfaces: "TG Alert Bot · TrenchPulse · Bottom Watch · CC Trade",
+    surfaces: "TG Alert Bot · MansAI · Bottom Watch · CC Trade",
   },
   {
     num: "02",
@@ -22,7 +22,7 @@ const SUITE_PERSONAS = [
       "Wants timely, trustworthy alerts and fast execution without managing complex servers. Understands price charts and risk, and expects every alert to link straight to a chart with clear next steps.",
     pain:
       "Confusing sequences of rise/drop/rebound alerts, forcing trades during slow market hours, and unclear performance stats.",
-    surfaces: "TG Alert Bot · TrenchPulse · Sol Trading Bot",
+    surfaces: "TG Alert Bot · MansAI · Sol Trading Bot",
   },
   {
     num: "03",
@@ -33,7 +33,7 @@ const SUITE_PERSONAS = [
       "Wants fewer technical decisions, clear market context, and safe defaults. More likely to misread risk indicators as guarantees and lose confidence if automation behaves unpredictably.",
     pain:
       "Overwhelming numeric settings, scam tokens slipping into feeds, buying too early during a crash, and wondering whether silence means no activity or a broken app.",
-    surfaces: "TrenchPulse · Guardrailed Trading Agent",
+    surfaces: "MansAI · Guardrailed Trading Agent",
   },
 ];
 
@@ -112,9 +112,9 @@ const SUITE_USER_FLOWS = [
   {
     name: "Full-suite loop: check market energy → spot a rebound → trade beside the chart",
     persona: "Phase 3–5 · Alex & Sam (Connected Suite)",
-    goal: "Confirm the market is active in TrenchPulse, spot a vetted rebound in Bottom Watch, and execute zero-fee via CC Trade without switching tabs.",
+    goal: "Confirm the market is active in MansAI, spot a vetted rebound in Bottom Watch, and execute zero-fee via CC Trade without switching tabs.",
     nodes: [
-      { id: "s1", type: "screen", label: "TrenchPulse Radar" },
+      { id: "s1", type: "screen", label: "MansAI Radar" },
       { id: "s2", type: "action", label: "Checks 90-day market activity" },
       { id: "s3", type: "screen", label: "Bottom Watch" },
       { id: "s4", type: "action", label: "Spots token rebounding off floor" },
@@ -244,13 +244,14 @@ const SUITE_PRODUCTS = [
       },
     ],
     handoff:
-      "Turns insights from TG Bot, TrenchPulse, and Bottom Watch into fast, zero-platform-fee trades.",
+      "Turns insights from TG Bot, MansAI, and Bottom Watch into fast, zero-platform-fee trades.",
   },
   {
     id: "trench-pulse",
     num: "04",
-    name: "Trench Pulse",
-    shortName: "Trench Pulse",
+    name: "MansAI",
+    shortName: "MansAI",
+    icon: "/images/projects/crypto-alert-system/mansai-icon.png",
     layer: "SENSE · MARKET ACTIVITY",
     surfaces: "Installable iPhone Web App · Native macOS Desktop App",
     accent: "#F59E0B",
@@ -337,7 +338,7 @@ const TRENCHPULSE_ITERATIONS = [
     phase: "Multi-Network Expansion",
     title: "Expanded to 4 Networks with Live Status Dots in the Tabs",
     change:
-      "Rebranded to TrenchPulse and added tabs for Solana, BSC, Base, and Robinhood Chain — putting a live red/amber/green activity dot directly inside each tab.",
+      "Rebranded as a multi-chain radar (now MansAI) and added tabs for Solana, BSC, Base, and Robinhood Chain — putting a live red/amber/green activity dot directly inside each tab.",
     rationale:
       "Trading attention constantly rotates between networks when one slows down. Embedding live status dots in the top tabs lets traders spot where momentum is moving without clicking through four empty screens.",
   },
@@ -348,7 +349,7 @@ const TRENCHPULSE_ITERATIONS = [
     change:
       "Removed a redundant summary tile so the buy/sell bar spanned full width, slimmed the timeframe selector, tightened the hero card, prioritized Movers in the bottom nav, and pinned a mini 90-day gauge to the header on scroll.",
     rationale:
-      "Traders usually dock TrenchPulse in a narrow side window beside their main chart or check it on an iPhone. Compressing the header brought the Top 10 active tokens into immediate view while keeping market health pinned as you scroll.",
+      "Traders usually dock MansAI in a narrow side window beside their main chart or check it on an iPhone. Compressing the header brought the Top 10 active tokens into immediate view while keeping market health pinned as you scroll.",
   },
   {
     step: "04",
@@ -465,7 +466,7 @@ const SUITE_PRINCIPLES = [
   {
     num: "06",
     title: "Real user pain sparked each new product",
-    body: "Every app in the suite grew out of observed Phase-1 friction: 1% bot fees led to Sol Trading Bot, slow-market losses led to TrenchPulse, and missed post-drop recoveries led to Bottom Watch.",
+    body: "Every app in the suite grew out of observed Phase-1 friction: 1% bot fees led to Sol Trading Bot, slow-market losses led to MansAI, and missed post-drop recoveries led to Bottom Watch.",
   },
 ];
 
@@ -474,14 +475,14 @@ const ProductMockup = ({ id }) => {
     return (
       <div className="mc-real-shot-frame mc-real-shot-compact">
         <div className="mc-real-shot-bar">
-          <span className="mc-mock-dot" style={{ background: "#F59E0B" }}></span>
-          <span>Live Capture · TrenchPulse Mobile / macOS</span>
+          <img className="mc-real-shot-icon" src="/images/projects/crypto-alert-system/mansai-icon.png" alt="" aria-hidden="true" />
+          <span>Live Capture · MansAI Mobile / macOS</span>
           <span className="mc-mock-pill mc-pill-amber">SHIPPED UI</span>
         </div>
         <div className="mc-real-shot-scroll">
           <img
-            src="/images/projects/crypto-alert-system/trenchpulse-home.png"
-            alt="TrenchPulse live multi-network volume radar showing 90-day activity gauge and top active tokens"
+            src="/images/projects/crypto-alert-system/mansai-home.png"
+            alt="MansAI live multi-network volume radar showing 90-day activity gauge and top active tokens"
             className="mc-real-shot-img"
             loading="lazy"
           />
@@ -501,7 +502,7 @@ const ProductMockup = ({ id }) => {
         <div className="mc-real-shot-scroll">
           <img
             src="/images/projects/crypto-alert-system/bottom-watch-live.png"
-            alt="Bottom Watch live rebound radar labelled Solana only, showing peak-to-floor progress bars, quality filters, liquidity, and armed bounce and low-held alert controls"
+            alt="Bottom Watch live rebound radar labelled Solana only, showing peak-to-floor progress bars, a Filters button with active filter pills, liquidity, and an armed bounce alert"
             className="mc-real-shot-img"
             loading="lazy"
           />
@@ -515,13 +516,13 @@ const ProductMockup = ({ id }) => {
       <div className="mc-real-shot-frame">
         <div className="mc-real-shot-bar">
           <span className="mc-mock-dot" style={{ background: "#52B788" }}></span>
-          <span>Live Capture · Sprout Telegram Alert Card</span>
+          <span>Live Capture · MansAI Telegram Alert Card</span>
           <span className="mc-mock-pill mc-pill-green">SHIPPED UI</span>
         </div>
         <div className="mc-tg-real-wrap">
           <img
             src="/images/projects/crypto-alert-system/toly-seed.png"
-            alt="Real Sprout Telegram Pump Alert card showing network name, starting and current market value, 5-minute trading volume, and chart link"
+            alt="Real MansAI Telegram Pump Alert card showing network name, starting and current market value, 5-minute trading volume, and chart link"
             className="mc-real-shot-img"
             loading="lazy"
           />
@@ -634,10 +635,10 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
             Build Chronology · From Single Bot to 5-Product Suite
           </span>
           <h2 className="mc-suite-heading">
-            How Sprout Evolved: Alerts → AI Agent → Execution → Live Radars
+            How MansAI Evolved: Alerts → AI Agent → Execution → Live Radars
           </h2>
           <p className="mc-suite-lead">
-            Sprout didn&apos;t start as five apps. It began with one Telegram
+            MansAI didn&apos;t start as five apps. It began with one Telegram
             alert bot, and each real trading bottleneck uncovered in production
             sparked the next product — culminating in a closed-loop ecosystem
             sharing one live signal stream and design language.
@@ -665,7 +666,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               stage: "PHASE 04–05 · RADARS",
               question: "Solved dead-market & rebound blind spots",
               products: [
-                { id: "trench-pulse", label: "Trench Pulse", sub: "90-Day Market Activity" },
+                { id: "trench-pulse", label: "MansAI", sub: "90-Day Market Activity" },
                 { id: "bottom-watch", label: "Bottom Watch", sub: "Vetted Rebound Radar" },
               ],
             },
@@ -751,7 +752,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
           <p className="mc-suite-lead">
             Mapped in screen / action notation — Midnight cards represent app
             screens or states, and coral-pinned pills represent trader decisions
-            across Telegram, TrenchPulse, Bottom Watch, and CC Trade.
+            across Telegram, MansAI, Bottom Watch, and CC Trade.
           </p>
         </div>
 
@@ -789,7 +790,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
       {phase1Evidence && (
         <section className="mc-suite-block">
           <div className="mc-phase1-divider">
-            <span className="mc-section-eyebrow">Phase 01 · Where Sprout Began</span>
+            <span className="mc-section-eyebrow">Phase 01 · Where MansAI Began</span>
             <h3>
               TG Alert Bot Research, Real Incidents &amp; Telegram Design Rules
             </h3>
@@ -813,7 +814,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
           <h2 className="mc-suite-heading">Inside All Five Products</h2>
         </div>
 
-        <div className="mc-suite-tabs" role="tablist" aria-label="Sprout product suite">
+        <div className="mc-suite-tabs" role="tablist" aria-label="MansAI product suite">
           {SUITE_PRODUCTS.map((prod) => {
             const isAct = prod.id === activeId;
             return (
@@ -826,7 +827,10 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
                 onClick={() => setActiveId(prod.id)}
               >
                 <span className="mc-suite-tab-num">{prod.num}</span>
-                <span className="mc-suite-tab-name">{prod.shortName}</span>
+                <span className="mc-suite-tab-name">
+                  {prod.icon && <img className="mc-suite-tab-icon" src={prod.icon} alt="" aria-hidden="true" />}
+                  {prod.shortName}
+                </span>
               </button>
             );
           })}
@@ -878,7 +882,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
             Phases 04 &amp; 05 · Shipped Live Interfaces
           </span>
           <h2 className="mc-suite-heading">
-            TrenchPulse &amp; Bottom Watch in Production
+            MansAI &amp; Bottom Watch in Production
           </h2>
           <p className="mc-suite-lead">
             Both tools run live as lightweight mobile web apps and native macOS
@@ -891,14 +895,14 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
           <figure className="mc-gallery-card">
             <div className="mc-gallery-img-wrap">
               <img
-                src="/images/projects/crypto-alert-system/trenchpulse-home.png"
-                alt="TrenchPulse Home view showing 4 network tabs, 90-day volume gauge, and top active tokens"
+                src="/images/projects/crypto-alert-system/mansai-home.png"
+                alt="MansAI Home view showing 4 network tabs, 90-day volume gauge, and top active tokens"
                 className="mc-gallery-img"
                 loading="lazy"
               />
             </div>
             <figcaption className="mc-gallery-caption">
-              <span className="mc-gallery-tag">TRENCHPULSE · PULSE HOME</span>
+              <span className="mc-gallery-tag">MANSAI · PULSE HOME</span>
               <p>
                 Four network tabs with live activity dots, a 90-day Low / Mid /
                 High market gauge, and the most active organic tokens right
@@ -910,14 +914,14 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
           <figure className="mc-gallery-card">
             <div className="mc-gallery-img-wrap">
               <img
-                src="/images/projects/crypto-alert-system/trenchpulse-movers.png"
-                alt="TrenchPulse scrolled view showing the pinned mini 90-day gauge above top movers with dollar-weighted buy/sell bars"
+                src="/images/projects/crypto-alert-system/mansai-movers.png"
+                alt="MansAI scrolled view showing the pinned mini 90-day gauge above top movers with dollar-weighted buy/sell bars"
                 className="mc-gallery-img"
                 loading="lazy"
               />
             </div>
             <figcaption className="mc-gallery-caption">
-              <span className="mc-gallery-tag">TRENCHPULSE · STICKY GAUGE + MOMENTUM</span>
+              <span className="mc-gallery-tag">MANSAI · STICKY GAUGE + MOMENTUM</span>
               <p>
                 Scrolling collapses the hero into a pinned 90-day gauge above
                 dollar-weighted buy/sell pressure bars and one-tap chart and
@@ -929,8 +933,47 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
           <figure className="mc-gallery-card">
             <div className="mc-gallery-img-wrap">
               <img
+                src="/images/projects/crypto-alert-system/mansai-settings.png"
+                alt="MansAI Settings sheet: choose which chains to show, Pulse list size (top 10, 15 or 20), and bounce, dip and base-breakout alert levels, with a note that runner alerts run on the server"
+                className="mc-gallery-img"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mc-gallery-caption">
+              <span className="mc-gallery-tag">MANSAI · SETTINGS</span>
+              <p>
+                One gear opens every preference: which chains get a tab, how
+                many movers Pulse shows, and alert levels as single-tap pills.
+                Runner alerts (2x / 3x / 5x / 10x off the bottom) run on the
+                server, so they fire even with the app closed.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure className="mc-gallery-card">
+            <div className="mc-gallery-img-wrap">
+              <img
+                src="/images/projects/crypto-alert-system/mansai-settings-status.png"
+                alt="MansAI Settings, lower half: notification switches for runner alerts, late bounces and the chime, and a live data-status panel for GMGN trending, Jupiter live prices, data sources and the server"
+                className="mc-gallery-img"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mc-gallery-caption">
+              <span className="mc-gallery-tag">MANSAI · NOTIFICATIONS + DATA STATUS</span>
+              <p>
+                Per-device notification switches keep noisy alerts in the log
+                instead of the lock screen, and a live status panel shows at a
+                glance whether any market-data feed is stale or paused.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure className="mc-gallery-card">
+            <div className="mc-gallery-img-wrap">
+              <img
                 src="/images/projects/crypto-alert-system/bottom-watch-filters.png"
-                alt="Bottom Watch on a narrow window with the Filters popup open: tap chips for liquidity, peak value, token age, bounce alert, and low-held alert, above removable filter pills"
+                alt="Bottom Watch on a narrow window with the Filters popup open: tap chips for liquidity, peak value, token age, and bounce, dip and base-breakout alerts, above removable filter pills"
                 className="mc-gallery-img"
                 loading="lazy"
               />
@@ -949,7 +992,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
             <div className="mc-gallery-img-wrap mc-gallery-img-wrap-wide">
               <img
                 src="/images/projects/crypto-alert-system/bottom-watch-live.png"
-                alt="Bottom Watch live rebound radar labelled Solana only, with sort, liquidity, peak, and age filters, armed bounce and low-held alerts, and peak-to-floor progress bars"
+                alt="Bottom Watch live rebound radar labelled Solana only, with a sort menu, a Filters button and removable filter pills, an armed bounce alert, and peak-to-floor progress bars"
                 className="mc-gallery-img"
                 loading="lazy"
               />
@@ -959,15 +1002,15 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               <p>
                 Quality-filtered list of tokens recovering from major drops —
                 hidden scam count, bold white floor values, pool liquidity,
-                visual recovery bars, and two armed alerts: a bounce off the
-                floor and a floor that has held for 10 minutes.
+                visual recovery bars, and an armed bounce alert that fires the
+                moment a token climbs 15% off its floor.
               </p>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      {/* 6. Design Iterations & Rationale: TrenchPulse + Bottom Watch */}
+      {/* 6. Design Iterations & Rationale: MansAI + Bottom Watch */}
       <section className="mc-suite-block">
         <div className="mc-iter-header-row">
           <div className="mc-suite-header">
@@ -975,7 +1018,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               Iterative Craft · Decisions &amp; Rationale
             </span>
             <h2 className="mc-suite-heading">
-              How TrenchPulse &amp; Bottom Watch Evolved
+              How MansAI &amp; Bottom Watch Evolved
             </h2>
             <p className="mc-suite-lead">
               Every visual and filtering iteration came directly from real
@@ -998,7 +1041,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               }`}
               onClick={() => setActiveIterApp("trenchpulse")}
             >
-              TrenchPulse · 7 Iterations
+              MansAI · 7 Iterations
             </button>
             <button
               type="button"
@@ -1067,7 +1110,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
               Conclusion · Honest Outcomes &amp; Active Work
             </span>
             <h2 className="mc-suite-heading" style={{ marginBottom: "0.45rem" }}>
-              Where Sprout Stands Today — &amp; Why Trading Agent Is Still a Work in Progress
+              Where MansAI Stands Today — &amp; Why Trading Agent Is Still a Work in Progress
             </h2>
           </div>
           <span className="mc-wip-badge">TRADING AGENT · PAPER MODE (WIP)</span>
@@ -1076,7 +1119,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
         <p className="mc-suite-lead" style={{ marginBottom: "1.5rem" }}>
           Four of the five tools — <strong>TG Alert Bot</strong>,{" "}
           <strong>Sol Trading Bot + CC Trade</strong>,{" "}
-          <strong>TrenchPulse</strong>, and <strong>Bottom Watch</strong> — are
+          <strong>MansAI</strong>, and <strong>Bottom Watch</strong> — are
           used daily for live market research and zero-fee manual trading.{" "}
           <strong>Trading Agent</strong>, however, remains strictly in simulated
           (&ldquo;paper&rdquo;) mode because autonomous performance is still
@@ -1135,7 +1178,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
             <p>
               Taking every qualifying alert during quiet, low-volume sessions
               creates consistent drag. Diagnosing this exact gap is what led
-              directly to building <strong>TrenchPulse</strong> (market activity
+              directly to building <strong>MansAI</strong> (market activity
               thermometer) and <strong>Bottom Watch</strong> (vetted rebounds
               instead of blind launch chasing).
             </p>
@@ -1143,7 +1186,7 @@ export const SproutSuiteStudy = ({ phase1Evidence = null }) => {
         </div>
 
         <div className="mc-wip-next-bar">
-          <strong>What&apos;s next:</strong> Wiring TrenchPulse&apos;s 90-day
+          <strong>What&apos;s next:</strong> Wiring MansAI&apos;s 90-day
           activity score as a master pause switch during dead markets, feeding
           Bottom Watch&apos;s post-peak floor signals into the agent, and keeping
           real capital off-limits until paper results prove consistent across full

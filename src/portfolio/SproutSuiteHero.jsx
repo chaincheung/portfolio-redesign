@@ -5,7 +5,7 @@ const STAGES = [
     id: "trenchpulse",
     step: "01",
     verb: "SENSE",
-    name: "TrenchPulse",
+    name: "MansAI",
     color: "#F59E0B",
     caption: "Market activity heats up vs. its 90-day average — green light to trade",
   },
@@ -65,7 +65,7 @@ export const SproutSuiteHero = ({ compact = false }) => {
       data-stage={activeStage.id}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      aria-label="Animated Sprout 5-product trading ecosystem synergy diagram"
+      aria-label="Animated MansAI 5-product trading ecosystem synergy diagram"
     >
       <div className="ssh-bg-glow" aria-hidden="true"></div>
       <div className="ssh-bg-grid" aria-hidden="true"></div>
@@ -94,13 +94,13 @@ export const SproutSuiteHero = ({ compact = false }) => {
           strokeWidth="2"
         />
 
-        {/* 1 -> 2 (TrenchPulse -> TG Bot) */}
+        {/* 1 -> 2 (MansAI -> TG Bot) */}
         <path
           className={`ssh-wire ${activeIdx === 0 || activeIdx === 1 ? "is-lit" : ""}`}
           d="M 355 170 C 480 170, 520 170, 845 170"
           stroke={activeIdx === 0 ? "#F59E0B" : "#52B788"}
         />
-        {/* 1 -> 3 (TrenchPulse -> Bottom Watch) */}
+        {/* 1 -> 3 (MansAI -> Bottom Watch) */}
         <path
           className={`ssh-wire ${activeIdx === 0 || activeIdx === 2 ? "is-lit" : ""}`}
           d="M 215 245 C 215 320, 215 340, 215 395"
@@ -158,7 +158,7 @@ export const SproutSuiteHero = ({ compact = false }) => {
       )}
 
       <div className="ssh-stage-grid">
-        {/* 01 · TRENCH PULSE */}
+        {/* 01 · MANSAI */}
         <button
           type="button"
           className={`ssh-node ssh-node-tp ${activeIdx === 0 ? "is-active" : ""}`}
@@ -171,7 +171,10 @@ export const SproutSuiteHero = ({ compact = false }) => {
             </span>
             <span className="ssh-node-pill ssh-pill-amber">⚡ HEATING UP</span>
           </div>
-          <div className="ssh-node-title">TrenchPulse</div>
+          <div className="ssh-node-title">
+            <img className="ssh-node-icon" src="/images/projects/crypto-alert-system/mansai-icon.png" alt="" aria-hidden="true" />
+            MansAI
+          </div>
           <div className="ssh-tp-body">
             <div className="ssh-tp-num">
               78<span>/100</span>

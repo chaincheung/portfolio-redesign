@@ -712,13 +712,13 @@ export const ProjectDetail = () => {
       ]
     },
     "crypto-alert-system": {
-      title: "Sprout",
+      title: "MansAI",
       productLine: "End-to-End Crypto Trading UX Suite",
-      subtitle: "Five connected products—Telegram Alert Bot, AI Trading Agent, Zero-Fee Trading Bot, TrenchPulse, and Bottom Watch—designed as one clear workflow from market discovery to trade execution",
+      subtitle: "Five connected products—Telegram Alert Bot, AI Trading Agent, Zero-Fee Trading Bot, MansAI, and Bottom Watch—designed as one clear workflow from market discovery to trade execution",
       category: "Product Suite",
       color: "#52B788",
       heroImage: "/images/hero/crypto-alert-hero.png",
-      description: "Sprout evolved from a single Telegram alert bot into a five-product real-time trading suite spanning chat alerts, a floating browser trade panel, a mobile web app, native Mac desktop apps, and an AI trading assistant. Rather than cramming every job into one overwhelming dashboard, each product handles one clear step—Sense whether the market is active (TrenchPulse), Detect sudden moves and rebounds (TG Bot + Bottom Watch), Validate chart trends and safety rules (Trading Agent), and Execute zero-fee trades right beside the chart (Sol Trading Bot + CC Trade).",
+      description: "MansAI evolved from a single Telegram alert bot into a five-product real-time trading suite spanning chat alerts, a floating browser trade panel, a mobile web app, native Mac desktop apps, and an AI trading assistant. Rather than cramming every job into one overwhelming dashboard, each product handles one clear step—Sense whether the market is active (MansAI), Detect sudden moves and rebounds (TG Bot + Bottom Watch), Validate chart trends and safety rules (Trading Agent), and Execute zero-fee trades right beside the chart (Sol Trading Bot + CC Trade).",
       opportunity: [
         "Active traders juggle disconnected tools—trading bots that charge 1% fees per trade, noisy alert chats, scattered market tabs, and black-box automation",
         "An AI trading assistant is only as trustworthy as the live data, chart checks, and strict safety rules protecting it",
@@ -728,10 +728,10 @@ export const ProjectDetail = () => {
       objective: [
         "Design five focused products that share one live signal stream, one plain visual language, and one consistent trust model",
         "Eliminate 1% platform fees and tab-switching friction with fast, zero-fee trading that keeps wallet keys safely on the user's computer",
-        "Give traders a clear read on overall market activity (TrenchPulse) and vetted price rebounds (Bottom Watch) before risking money",
+        "Give traders a clear read on overall market activity (MansAI) and vetted price rebounds (Bottom Watch) before risking money",
         "Build transparent AI trading (Trading Agent) with 1-minute chart sanity checks, inspectable risk rules, and weekly self-reviews"
       ],
-      finalProduct: "A live five-product suite: (1) TG Alert Bot tracking price stages across 4 blockchain networks (Solana, Base, BSC, Robinhood), (2) AI Trading Agent with 1-minute chart checks, built-in risk guardrails, a live practice-trading dashboard, and weekly AI post-mortems, (3) Sol Trading Bot + CC Trade Chrome panel for zero-fee trading with live buy/sell pressure, (4) TrenchPulse mobile & Mac market-activity radar, and (5) Bottom Watch vetted rebound radar with desktop bounce alerts.",
+      finalProduct: "A live five-product suite: (1) TG Alert Bot tracking price stages across 4 blockchain networks (Solana, Base, BSC, Robinhood), (2) AI Trading Agent with 1-minute chart checks, built-in risk guardrails, a live practice-trading dashboard, and weekly AI post-mortems, (3) Sol Trading Bot + CC Trade Chrome panel for zero-fee trading with live buy/sell pressure, (4) MansAI mobile & Mac market-activity radar, and (5) Bottom Watch vetted rebound radar with desktop bounce alerts.",
       strategy: [
         "Put every trader job on its most natural device instead of forcing a single cluttered web dashboard",
         "Treat alert speed, price freshness, and local key security as core user experience—not invisible backend details",
@@ -824,7 +824,7 @@ export const ProjectDetail = () => {
         {
           type: "text",
           title: "Designing Inside Telegram's Constraints",
-          intro: "Sprout's alert bot lives inside a chat app—not a custom web dashboard. That meant guiding traders through fast-moving markets using only text formatting, icons, links, and inline chat buttons.",
+          intro: "MansAI's alert bot lives inside a chat app—not a custom web dashboard. That meant guiding traders through fast-moving markets using only text formatting, icons, links, and inline chat buttons.",
           content: [
             "Every card had to be readable in dark mode, on a phone screen, in two seconds during a live move",
             "Without custom layouts, text hierarchy, semantic color, and consistent icons had to do all the heavy lifting",
