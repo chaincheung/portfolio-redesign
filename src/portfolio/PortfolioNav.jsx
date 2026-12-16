@@ -107,7 +107,7 @@ export const PortfolioNav = () => {
                 Home
               </Link>
               <a
-                href="/John_Cheung_Resume.pdf?v=20260721"
+                href="/John_Cheung_Resume.pdf?v=20261216"
                 className="nav-menu-link"
                 target="_blank"
                 rel="noopener noreferrer"

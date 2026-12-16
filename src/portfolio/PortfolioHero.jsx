@@ -85,7 +85,7 @@ export const PortfolioHero = () => {
           </div>
           <div className="mc-hero-actions">
             <a
-              href="/John_Cheung_Resume.pdf?v=20260721"
+              href="/John_Cheung_Resume.pdf?v=20261216"
               className="mc-btn-secondary"
               target="_blank"
               rel="noopener noreferrer"

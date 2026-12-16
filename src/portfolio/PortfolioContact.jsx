@@ -90,7 +90,7 @@ export const PortfolioContact = () => {
                 <span className="mc-contact-arrow">↗</span>
               </a>
               <a
-                href="/John_Cheung_Resume.pdf?v=20260721"
+                href="/John_Cheung_Resume.pdf?v=20261216"
                 className="mc-contact-link"
                 target="_blank"
                 rel="noopener noreferrer"
