@@ -58,7 +58,7 @@ export const PORTFOLIO_PROJECTS = [
     color: "#FF6B6B",
     link: "/project/audiyo",
     image: "/images/scraped/audiyo.png",
-    heroPreview: "/images/hero/audiyo-hero.png",
+    heroPreview: "/images/projects/audiyo/hero/audiyo-hero.webp",
   },
   {
     num: "06",

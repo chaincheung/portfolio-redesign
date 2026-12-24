@@ -1,0 +1,192 @@
+.rs-track {
+  position: relative;
+  /* break out of the case study's column to the full window */
+  width: 100vw;
+  margin: 3rem calc(50% - 50vw);
+  height: calc(var(--rs-screens) * 100vh);
+  height: calc(var(--rs-screens) * 100svh);
+}
+
+.rs-stage {
+  --gut: clamp(20px, 4vw, 80px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--mc-bg-deep);
+}
+
+.rs-copy {
+  position: absolute;
+  left: var(--gut);
+  top: 24vh;
+  width: 27vw;
+}
+
+.rs-copy article {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.rs-label {
+  font-family: var(--mc-font-mono);
+  font-size: 0.95rem;
+  color: #f7938a;
+}
+
+.rs-copy h2 {
+  margin: 0.7rem 0 1rem;
+  font-family: var(--mc-font-display);
+  font-size: clamp(1.9rem, 3.1vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--mc-ink);
+}
+
+.rs-text,
+.rs-fixes {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.55;
+  color: #b9c1d8;
+}
+
+.rs-fixes {
+  list-style: none;
+  counter-reset: fix;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--mc-ink);
+}
+
+.rs-fixes li {
+  counter-increment: fix;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rs-fixes li::before,
+.rs-pins i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1f6f4a;
+  color: #fff;
+  font: 700 0.85rem/1 var(--mc-font-body);
+}
+
+.rs-fixes li::before {
+  content: counter(fix);
+}
+
+.rs-frame {
+  position: absolute;
+  right: calc(var(--gut) + 12px);
+  top: 9vh;
+  bottom: 7vh;
+  width: 60vw;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  container-type: inline-size;
+}
+
+.rs-frame img {
+  display: block;
+  width: 100%;
+  transform-origin: 0 0;
+}
+
+.rs-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--mc-coral), 0 0 0 3000px rgba(7, 11, 22, 0.72);
+}
+
+.rs-after,
+.rs-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.rs-after {
+  visibility: hidden;
+  background: #fff;
+}
+
+.rs-pins i {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(3, 6, 16, 0.35);
+}
+
+.rs-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  background: var(--mc-coral);
+  opacity: 0;
+}
+
+.rs-ticks {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  display: grid;
+  gap: 8px;
+  transform: translateY(-50%);
+}
+
+.rs-ticks i {
+  width: 4px;
+  height: 22px;
+  background: rgba(247, 243, 232, 0.2);
+  transition: background 0.3s ease;
+}
+
+.rs-ticks i.is-on {
+  background: var(--mc-coral);
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 105/100) {
+  .rs-copy {
+    top: 76px;
+    width: calc(100vw - 2 * var(--gut));
+  }
+  .rs-copy h2 {
+    margin: 0.35rem 0 0.5rem;
+  }
+  .rs-fixes {
+    gap: 0.3rem;
+    font-size: 0.95rem;
+  }
+  /* too crowded on a small screen; the list says it all */
+  .rs-pins {
+    display: none;
+  }
+  .rs-fixes li::before {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+  }
+  .rs-frame {
+    left: var(--gut);
+    right: var(--gut);
+    width: auto;
+    top: 51svh;
+    bottom: 20px;
+  }
+  .rs-ticks {
+    right: 6px;
+  }
+}

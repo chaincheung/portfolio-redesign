@@ -1,0 +1,167 @@
+.as-track {
+  position: relative;
+  /* break out of the case study's column to the full window */
+  width: 100vw;
+  margin: 3rem calc(50% - 50vw);
+  height: calc(var(--as-screens) * 100vh);
+  height: calc(var(--as-screens) * 100svh);
+}
+
+.as-stage {
+  --gut: clamp(20px, 7vw, 140px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--mc-bg-deep);
+}
+
+.as-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* side by side, the wave fades out before it reaches the headline */
+@media (min-width: 901px) and (min-aspect-ratio: 105/100) {
+  .as-waves {
+    mask-image: linear-gradient(to right, transparent 46%, #000 60%);
+  }
+}
+
+.as-waves path {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0.75;
+}
+
+.as-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--gut);
+  top: 27vh;
+  width: 38vw;
+}
+
+.as-label {
+  margin-top: 0.9rem;
+  font-family: var(--mc-font-mono);
+  font-size: 0.95rem;
+  color: #c9a6ff;
+}
+
+/* all versions share one cell, so the tallest one sets the height and nothing jumps */
+.as-stack {
+  display: grid;
+}
+
+.as-stack > * {
+  grid-area: 1 / 1;
+}
+
+/* short headlines sit right above their caption */
+.is-titles {
+  align-items: end;
+}
+
+.as-copy h2 {
+  margin: 0 0 1.2rem;
+  font-family: var(--mc-font-display);
+  font-size: clamp(2rem, 4vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--mc-ink);
+}
+
+.as-line {
+  max-width: 27rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+  line-height: 1.5;
+  color: #c3cae0;
+}
+
+.as-ticks {
+  display: flex;
+  gap: 6px;
+  margin-top: 2rem;
+}
+
+.as-ticks i {
+  width: 22px;
+  height: 4px;
+  background: rgba(247, 243, 232, 0.2);
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.as-ticks i.is-on {
+  background: #b98cff;
+}
+
+.as-ticks i.is-on.is-far {
+  opacity: 0.45;
+}
+
+.as-phone {
+  position: absolute;
+  z-index: 1;
+  right: 15vw;
+  top: 50%;
+  height: min(84vh, 789px);
+  aspect-ratio: 377 / 789;
+  transform: translateY(-50%);
+  overflow: hidden;
+  border-radius: 13.5% / 6.4%;
+}
+
+.as-phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.as-ring {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.as-ring circle {
+  fill: none;
+  stroke: #8f4dff;
+  stroke-width: 4;
+  opacity: 0;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 105/100) {
+  .as-copy {
+    top: 72px;
+    width: calc(100vw - 2 * var(--gut));
+  }
+  .as-copy h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.7rem, 7.4vw, 3.4rem);
+  }
+  .as-ticks {
+    margin-top: 0.9rem;
+  }
+  .as-label {
+    display: none;
+  }
+  .as-ticks i {
+    flex: 1;
+  }
+  .as-phone {
+    top: auto;
+    bottom: 18px;
+    right: 50%;
+    height: 57svh;
+    transform: translateX(50%);
+  }
+}

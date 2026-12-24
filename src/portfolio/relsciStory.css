@@ -1,0 +1,67 @@
+/* On top of radarStory.css */
+.rl-page {
+  position: relative;
+  will-change: transform;
+}
+
+.rl-sketch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: #e9e9ed;
+  box-shadow: inset 0 -1px #cfcfd6;
+}
+
+.rl-sketch:first-of-type {
+  align-items: start;
+}
+
+.rl-sketch img {
+  mix-blend-mode: multiply;
+}
+
+.rl-old,
+.rl-end {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000; /* carries on the old site's black footer */
+}
+
+.rl-end {
+  visibility: hidden;
+  background: #fff;
+}
+
+.rs-frame .rl-phone {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  width: auto;
+  height: 84%;
+  border: 9px solid #0c0d12;
+  border-radius: 34px;
+  box-shadow: 0 24px 60px rgba(3, 6, 16, 0.5);
+}
+
+.rl-track .rs-fixes {
+  margin-top: 1.1rem;
+}
+
+/* the same blue as the numbers on the audit image */
+.rl-track .rs-fixes li::before {
+  background: #0aa5e2;
+}
+
+@media (max-width: 900px), (max-aspect-ratio: 105/100) {
+  .rl-track .rs-fixes {
+    margin-top: 0.6rem;
+  }
+  .rs-frame .rl-phone {
+    border-width: 5px;
+    border-radius: 20px;
+  }
+}

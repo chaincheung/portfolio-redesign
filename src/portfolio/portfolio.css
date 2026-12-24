@@ -3770,3 +3770,8 @@ html {
 }
 
 /* Trigger Netlify deployment */
+
+/* sections with more than one paragraph keep a gap on every screen size */
+.project-section .section-content p.section-text + p.section-text {
+  margin-top: 1.25rem;
+}

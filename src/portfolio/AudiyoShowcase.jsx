@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 
-const ELIJAH_STEPS = [
+export const ELIJAH_STEPS = [
   { image: "/images/projects/audiyo/flow1.png", description: "Elijah taps on the Audiyo! listener notification." },
   { image: "/images/projects/audiyo/flow2.png", description: "After seeing who's listening to his Audiyos, he jumps to his profile." },
   { image: "/images/projects/audiyo/flow3.png", description: "After checking his updated followers, he opens his saved Audiyos." },

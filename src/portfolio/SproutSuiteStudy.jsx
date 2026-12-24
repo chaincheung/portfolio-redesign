@@ -470,7 +470,7 @@ const SUITE_PRINCIPLES = [
   },
 ];
 
-const ProductMockup = ({ id }) => {
+export const ProductMockup = ({ id }) => {
   if (id === "trench-pulse") {
     return (
       <div className="mc-real-shot-frame mc-real-shot-compact">

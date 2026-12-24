@@ -28,6 +28,13 @@ import {
   AudiyoElijahStoryboard,
   AudiyoWireframeShowcase,
 } from "./AudiyoShowcase.jsx";
+import { MansaiStory } from "./MansaiStory.jsx";
+import { AudiyoStory } from "./AudiyoStory.jsx";
+import { AigStory } from "./AigStory.jsx";
+import { RelSciStory } from "./RelSciStory.jsx";
+import { RadarStory } from "./RadarStory.jsx";
+import { useReducedMotion } from "./scrollKit";
+import { ChapterMarker } from "./ChapterMarker.jsx";
 import { CaseStudyBottomNav } from "./CaseStudyBottomNav.jsx";
 import { PORTFOLIO_PROJECTS } from "./projectsData.js";
 import "./portfolio.css";
@@ -38,8 +45,18 @@ function pickCryptoHeroAb() {
   return Math.random() < 0.5 ? "1" : "2";
 }
 
+// projects with a scroll story
+const STORIES = ["crypto-alert-system", "relsci-radar", "relationshipscience-com", "audiyo", "aig-digital-payment"];
+
 export const ProjectDetail = () => {
   const { projectSlug, heroMode } = useParams();
+  const story = STORIES.includes(projectSlug) ? projectSlug : "";
+  const reducedMotion = useReducedMotion();
+  // the story covers the first two sections (findings and redesign); without motion the page keeps them
+  const audiyoStory = story === "audiyo" && !reducedMotion; // in place of the swipeable storyboard
+  const aigStory = story === "aig-digital-payment" && !reducedMotion; // just before the iterations
+  const relsciStory = story === "relationshipscience-com" && !reducedMotion; // in place of the site audit
+  const radarStory = story === "relsci-radar" && !reducedMotion;
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [sliderIndices, setSliderIndices] = useState({});
@@ -101,7 +118,7 @@ export const ProjectDetail = () => {
         {
           type: "text-image",
           title: "Your TicketWallet ",
-          content: "Before, wallets only showed cryptocurrencies. Our app started by showing both crypto and a place for your tickets, sorted by event. When you tap on a ticket, a big video appears with basic event info. You can also show a QR code, send the ticket, or learn more about the event. Having tickets as videos began with Version 0. They said they did this because videos were popular on Instagram and TikTok. People really liked the video-ticket idea. When we got new clients, we added things to make users more interested. Like changing a ticket's color when you enter, sending media, and messaging ticket holders. As we added more features, we split the wallet and assets into different pages at the bottom. This made it easier if you just wanted to get into a show.",
+          content: "Before, wallets only showed cryptocurrencies. Our app started by showing both crypto and a place for your tickets, sorted by event. When you tap on a ticket, a big video appears with basic event info. You can also show a QR code, send the ticket, or learn more about the event. Having tickets as videos began with Version 0. They said they did this because videos were popular on Instagram and TikTok. People really liked the video-ticket idea. When we got new clients, we added things to make users more interested. Like changing a ticket's color when you enter, sending media, and messaging ticket holders. As we added more features, we split the wallet and assets into different pages at the bottom. This made it easier if you just wanted to get into a show.\n\nAfter releasing albums on our platform, we needed to add a way to play the media and differentiate them from the tickets. We also included a new media section to add all videos and music organized by albums. Your NFTs (tickets and collectibles) and currencies would live separately.",
           image: "/images/projects/yellowheart-app/wallet.png",
           imagePosition: "right"
         },
@@ -114,17 +131,10 @@ export const ProjectDetail = () => {
         },
         {
           type: "text-image",
-          title: "Your Media Wallet",
-          content: "After releasing albums on our platform, we needed to add a way to play the media and differentiate them from the tickets. We also included a new media section to add all videos and music organized by albums. Your NFTs (tickets and collectibles) and currencies would live separately.",
-          image: "/images/projects/yellowheart-app/wallet.png",
-          imagePosition: "right"
-        },
-        {
-          type: "text-image",
           title: "Through The Door",
           content: "When it's time to go to the event, our mobile app works like many other ticket apps. You tap the QR button, and a spinning QR code appears that can be scanned by our redemption app. The developers made a prototype for the first redemption app. It had a list of ticket holders and a screen where you could scan using your phone's camera. I watched how people enter events and get scanned in, observing the screen, the device, and how long it took for each person. This helped me make the redemption process better. I used colors to show if the scan worked or not – green for success and red for a problem. There was a button to confirm, so mistakes could be avoided. I worked closely with the business team to get feedback from clients. We added things like multiple profiles with different rules, basic reports, and later, printing badges for conferences. For the different profiles, the developers made it simple for ushers to scan and enabled all features for the box office role. I made plans and screens for both of these cases. People wanted reports, so we added a pie chart at the top that showed how many tickets were used and not used, and the types of tickets. We made it possible to print from our app using Bluetooth. The developers connected the printer and set up how the label would look with data like names and titles from event registration. I worked on the badge designs, using fonts the printer had, and made guides for how ushers and the box office should use them.",
           image: "/images/projects/yellowheart-app/redemption.png",
-          imagePosition: "left"
+          imagePosition: "right"
         },
         {
           type: "video",
@@ -396,7 +406,7 @@ export const ProjectDetail = () => {
       subtitle: "The audio social media app",
       category: "Social Media",
       color: "#FF6B6B",
-      heroImage: "/images/hero/audiyo-hero.png",
+      heroImage: "/images/projects/audiyo/hero/audiyo-hero.webp",
       description: "Audiyo is an innovative audio-first social media platform that brings people together through voice and sound.",
       opportunity: "When I was approached with this project, I really saw the potential in it. The way it was described to me was: Twitter, but instead of words, users express themselves with sound bytes, or Instagram, but instead of images, sound. The goal was ultimately create an engaging iOS experience in prototype form to attract possible investors.",
       objective: "Design a prototype to demonstrate the full range of features and interactions present in successful existing social channels/apps. The success of the project will be demonstrated by user base acquisition which will lead to the creation of the AUDIYO! social community.",
@@ -523,7 +533,7 @@ export const ProjectDetail = () => {
                     "We made a UX decision that since this was a payments engine, and therefore should be payment focused. The user should be provided an overview of all payments to each respective policy, with quick access to payment details.",
                     "The CTAs are clear and actionable."
                   ],
-                  image: "/images/projects/aig-digital-payment/dashboard-final.png"
+                  image: "/images/projects/aig-digital-payment/dashboard-final.jpg"
                 }
               ]
             },
@@ -538,15 +548,6 @@ export const ProjectDetail = () => {
                     "The tools was initially a business requirement as a section where future implementations could reside."
                   ],
                   image: "/images/projects/aig-digital-payment/make-payment-1.png"
-                },
-                {
-                  title: "2nd Iteration",
-                  points: [
-                    "Here we start to implement AIG design guidelines and making the visual design more aligned with existing products.",
-                    "Initially we had Payment Date before Payment Method, but user testing showed that most users didn't recall the Payment Date after selecting the Payment Method.",
-                    "Actionable and important elements would be in AIG Blue."
-                  ],
-                  image: "/images/projects/aig-digital-payment/make-payment-2.png"
                 },
                 {
                   title: "Final Iteration",
@@ -1150,7 +1151,9 @@ export const ProjectDetail = () => {
                         })}
                       </ol>
                     ) : (
-                      <p className="section-text">{section.content}</p>
+                      section.content.split("\n\n").map((text) => (
+                        <p key={text} className="section-text">{text}</p>
+                      ))
                     )
                   )}
                   {section.annotations && (
@@ -1937,7 +1940,7 @@ export const ProjectDetail = () => {
   };
 
   return (
-    <div className="portfolio-page" style={{ "--project-color": project.color }} data-project={projectSlug}>
+    <div className={`portfolio-page ${story ? "sj-page" : ""}`} style={{ "--project-color": project.color }} data-project={projectSlug}>
       <PortfolioNav />
       <section className="project-detail">
         <div className="project-detail-container">
@@ -2007,6 +2010,9 @@ export const ProjectDetail = () => {
               </div>
             )
           )}
+
+          {story === "crypto-alert-system" && <MansaiStory />}
+          {story === "crypto-alert-system" && <ChapterMarker />}
 
           <div className="project-intro">
             <p className="project-description">{project.description}</p>
@@ -2100,8 +2106,19 @@ export const ProjectDetail = () => {
               {project.sections && project.sections.length > 0 && (
                 <div className="project-sections">
                   <h2 className="process-heading">Design Process &amp; Artifacts</h2>
+                  {radarStory && <RadarStory />}
+                  {relsciStory && <RelSciStory />}
                   {project.sections.map((section, index) =>
-                    renderSection(section, index)
+                    (radarStory && index < 2) || (relsciStory && index < 1) ? null : audiyoStory && section.type === "audiyo-elijah-storyboard" ? (
+                      <AudiyoStory key={index} />
+                    ) : aigStory && section.type === "iterations" ? (
+                      <React.Fragment key={index}>
+                        <AigStory />
+                        {renderSection(section, index)}
+                      </React.Fragment>
+                    ) : (
+                      renderSection(section, index)
+                    )
                   )}
                 </div>
               )}

@@ -1,0 +1,308 @@
+/* overflow: hidden on the page would stop the stage from sticking */
+.portfolio-page.sj-page {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.sj-track {
+  --sj-gut: clamp(20px, 4vw, 72px);
+  position: relative;
+  height: calc(var(--sj-screens) * 100vh);
+  height: calc(var(--sj-screens) * 100svh);
+}
+
+.sj-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--mc-bg-deep);
+}
+
+.sj-intro,
+.sj-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.sj-intro {
+  background: var(--mc-bg);
+}
+
+.sj-intro-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 73% 44%, rgba(255, 77, 61, 0.2), transparent 42%),
+    radial-gradient(circle at 10% 90%, rgba(74, 144, 226, 0.14), transparent 45%);
+}
+
+.sj-intro-copy {
+  position: absolute;
+  left: var(--sj-gut);
+  top: 46%;
+  width: min(44vw, 720px);
+  transform: translateY(-50%);
+}
+
+.sj-intro-copy h1 {
+  font-family: var(--mc-font-display);
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--mc-ink);
+}
+
+.sj-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.sj-scene {
+  visibility: hidden;
+  overflow: hidden;
+  background: var(--mc-bg-deep);
+  box-shadow: 0 40px 120px rgba(3, 6, 16, 0.6);
+}
+
+/* keeps the caption readable */
+.sj-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(7, 11, 22, 0.9) 4%, transparent 34%);
+  opacity: var(--scrim, 1);
+}
+
+@media (max-aspect-ratio: 105/100) {
+  .sj-scene::before {
+    background: linear-gradient(to top, rgba(7, 11, 22, 1) 38%, transparent 56%);
+  }
+}
+
+.sj-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.sj-caption {
+  position: absolute;
+  z-index: 4;
+  left: var(--sj-gut);
+  bottom: clamp(104px, 15vh, 150px);
+  width: min(46rem, calc(100vw - 2 * var(--sj-gut)));
+  visibility: hidden;
+}
+
+@media (min-aspect-ratio: 105/100) {
+  .sj-caption.is-right {
+    left: 50vw;
+    width: min(46rem, calc(50vw - var(--sj-gut)));
+  }
+}
+
+.sj-caption-meta {
+  font-family: var(--mc-font-mono);
+  font-size: 0.85rem;
+  color: var(--mc-ink);
+  opacity: 0.8;
+}
+
+.sj-caption h2 {
+  margin: 0.35rem 0 0.6rem;
+  font-family: var(--mc-font-display);
+  font-size: clamp(2.6rem, 7vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--mc-ink);
+}
+
+.sj-caption-sub {
+  max-width: 34rem;
+  margin-bottom: 1.4rem;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  color: var(--mc-ink);
+}
+
+/* keeps the menu readable while a bright picture flies past */
+.sj-stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 3;
+  height: 170px;
+  background: linear-gradient(to top, rgba(7, 11, 22, 0.94) 25%, transparent);
+  pointer-events: none;
+}
+
+.sj-menu {
+  position: absolute;
+  z-index: 4;
+  left: var(--sj-gut);
+  right: var(--sj-gut);
+  bottom: clamp(18px, 3.4vh, 34px);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 20px);
+}
+
+.sj-menu button {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--mc-ink);
+  font: 500 0.92rem/1.3 var(--mc-font-body);
+  text-align: left;
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.sj-menu button:hover,
+.sj-menu button.is-active {
+  opacity: 1;
+}
+
+.sj-menu button:focus-visible {
+  outline: 2px solid var(--mc-coral);
+  outline-offset: 4px;
+}
+
+.sj-menu-line {
+  display: block;
+  height: 3px;
+  margin-bottom: 10px;
+  background: rgba(247, 243, 232, 0.25);
+  overflow: hidden;
+}
+
+.sj-menu-line i {
+  display: block;
+  height: 100%;
+  background: var(--mc-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-aspect-ratio: 105/100) {
+  .sj-intro-glow {
+    background: radial-gradient(circle at 50% 73%, rgba(255, 77, 61, 0.2), transparent 50%);
+  }
+  .sj-intro-copy {
+    top: 88px;
+    right: var(--sj-gut);
+    width: auto;
+    transform: none;
+  }
+  .sj-intro-actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  .sj-intro-actions > * {
+    padding-inline: 1.15rem;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Six names don't fit: the bars stay, the caption already says which project this is */
+  .sj-menu-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sj-menu button {
+    min-height: 44px;
+  }
+  .sj-caption {
+    bottom: 92px;
+  }
+}
+
+/* The live MansAI diagram always keeps its desktop layout here; the script scales it to fit */
+.sj-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 620px;
+  transform-origin: 0 0;
+}
+
+.sj-art .ssh-root {
+  height: 100%;
+  background: none;
+  overflow: visible;
+}
+
+.sj-art .ssh-root .ssh-bg-grid {
+  display: none;
+}
+
+.sj-art .ssh-root:not(.ssh-compact) .ssh-stage-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "tp agent tg" "bw agent sol";
+}
+
+.sj-art .ssh-root:not(.ssh-compact) .ssh-circuit-svg {
+  display: block;
+}
+
+/* These bars only repeat the caption, but they hold the space the connecting lines are drawn for */
+.sj-art .ssh-topbar,
+.sj-art .ssh-footer-bar {
+  visibility: hidden;
+}
+
+
+/* The diagram must draw as ONE flat picture. Blur, masks, fades and moving cards each become their own
+   layer in graphics memory, and flying through at 8x size makes the browser drop some of them (flicker). */
+.sj-art .ssh-bg-glow {
+  background:
+    radial-gradient(300px circle at 27% 34%, rgba(245, 158, 11, 0.13), transparent 75%),
+    radial-gradient(300px circle at 73% 34%, rgba(82, 183, 136, 0.12), transparent 75%),
+    radial-gradient(300px circle at 50% 52%, rgba(129, 140, 248, 0.14), transparent 75%),
+    radial-gradient(260px circle at 27% 66%, rgba(255, 77, 61, 0.12), transparent 75%),
+    radial-gradient(260px circle at 73% 66%, rgba(45, 212, 191, 0.14), transparent 75%);
+}
+
+.sj-art .ssh-circuit-svg > path:not(.ssh-wire) {
+  display: none;
+}
+
+.sj-art .ssh-node,
+.sj-art .ssh-node.is-active {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+.sj-art .ssh-node:not(.is-active) {
+  background: #0d1425;
+}
+
+.sj-art .ssh-wire {
+  filter: none;
+  transition: none;
+}
+
+.sj-art .ssh-topbar *,
+.sj-art.is-still .ssh-wire {
+  animation: none;
+}
